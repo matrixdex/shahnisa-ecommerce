@@ -185,6 +185,7 @@
       fabric: m.fabric || '',
       price: variants.length ? variants[0].price : 0,
       isNew: !!m.isNew,
+      featured: m.featured === true,
       createdAt: p.created_at || '',
       colors: availableOptionValues(colorOption, variants.map(v => v.color)),
       sizes: availableOptionValues(sizeOption, variants.map(v => v.size)),
@@ -263,9 +264,10 @@
         case 'price-asc': items.sort((a, b) => a.price - b.price); break;
         case 'price-desc': items.sort((a, b) => b.price - a.price); break;
         case 'rating': items.sort((a, b) => b.rating - a.rating); break;
-        // 'featured' has no hand-picked order yet, so it leads with the latest pieces too
-        // (Medusa returns the catalogue oldest-first)
-        default: items.sort(byNewest); break; // 'newest' and 'featured'
+        case 'newest': items.sort(byNewest); break;
+        // 'featured': pieces switched on in the admin (metadata.featured) lead, latest first,
+        // then everything else, latest first (Medusa returns the catalogue oldest-first)
+        default: items.sort((a, b) => (b.featured - a.featured) || byNewest(a, b)); break;
       }
       return items;
     },
