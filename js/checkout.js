@@ -1,13 +1,11 @@
 /* ============================================================
    SHAHNISA — checkout.js
    Single-page checkout. Shipping methods, tax and totals come
-   from the real Medusa cart (see api.js). "Pay Online" is real
-   Razorpay Standard Checkout (see Api.placeOrder); "Cash on
-   Delivery" skips it entirely.
+   from the real Medusa cart (see api.js). Payment is
+   Razorpay Standard Checkout (see Api.placeOrder).
    ============================================================ */
 
 let selectedShipping = 'standard';
-let selectedPayment = 'online';
 let shippingOptionsList = [];
 
 function renderEmptyCheckout() {
@@ -95,22 +93,7 @@ async function applyShippingAndRefresh() {
 
 function renderPaymentFields() {
   const el = document.getElementById('paymentFields');
-  if (selectedPayment === 'online') {
-    el.innerHTML = `<p style="font-size:1rem; color:var(--ink-muted);">Clicking "Place Order" opens a secure Razorpay window. Pay by card, UPI, netbanking or wallet there.</p>`;
-  } else {
-    el.innerHTML = `<p style="font-size:1rem; color:var(--ink-muted);">Pay in cash when your order is delivered. A small COD handling fee may apply in a live store.</p>`;
-  }
-}
-
-function wirePaymentTabs() {
-  document.querySelectorAll('#paymentTabs .tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#paymentTabs .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedPayment = btn.getAttribute('data-pay');
-      renderPaymentFields();
-    });
-  });
+  el.innerHTML = `<p style="font-size:1rem; color:var(--ink-muted);">Clicking "Place Order" opens a secure Razorpay window. Pay by card, UPI, netbanking or wallet there.</p>`;
 }
 
 function wirePromo() {
@@ -182,7 +165,6 @@ async function handleSubmit(e) {
       country: document.getElementById('country').value
     },
     shippingMethod: selectedShipping,
-    paymentMethod: selectedPayment,
     totals
   };
 
@@ -215,7 +197,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   // before they see what's in their cart.
   renderSummary(await Api.getCartTotals());
   renderPaymentFields();
-  wirePaymentTabs();
   wirePromo();
   document.getElementById('checkoutForm').addEventListener('submit', handleSubmit);
 

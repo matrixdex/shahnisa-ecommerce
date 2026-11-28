@@ -28,12 +28,6 @@
   const MEDUSA_PUBLISHABLE_KEY =
     ENV.MEDUSA_PUBLISHABLE_KEY || 'pk_040f929aed9182f6c9b63a98a591380029e5e045863bf9228a24679ce906e4e3';
 
-  // A code-based (not customer-facing) Promotion seeded alongside the
-  // catalog: 100% off the shipping method once the cart's item total
-  // clears ₹3,500, replacing the old FREE_SHIPPING_THRESHOLD constant.
-  // Applying it is harmless when the cart doesn't qualify yet — the
-  // promotion's own rule gates whether it actually discounts anything.
-  const FREE_SHIPPING_CODE = 'FREESHIP3500';
   const MAX_QTY_PER_ITEM = 3; // cap on how many of a single product+variant a cart line can hold
 
   const TOKEN_KEY = 'shahnisa_medusa_token';
@@ -329,16 +323,6 @@
         body: JSON.stringify({ option_id: option.id }),
       });
       _cart = smData.cart;
-      try {
-        const promoData = await medusaFetch(withFields(`/store/carts/${_cart.id}/promotions`), {
-          method: 'POST',
-          body: JSON.stringify({ promo_codes: [FREE_SHIPPING_CODE] }),
-        });
-        _cart = promoData.cart;
-      } catch (err) {
-        // non-fatal — the cart still has a valid shipping method either way
-        console.error('Could not evaluate free-shipping promotion', err);
-      }
       syncCacheFromCart();
       return cartTotals();
     },
@@ -401,23 +385,16 @@
       });
       const payCollectionId = payColData.payment_collection.id;
 
-      if (orderPayload.paymentMethod === 'cod') {
-        await medusaFetch(`/store/payment-collections/${payCollectionId}/payment-sessions`, {
-          method: 'POST',
-          body: JSON.stringify({ provider_id: 'pp_system_default' }),
-        });
-      } else {
-        const sessionData = await medusaFetch(`/store/payment-collections/${payCollectionId}/payment-sessions`, {
-          method: 'POST',
-          body: JSON.stringify({ provider_id: 'pp_razorpay' }),
-        });
-        const session = sessionData.payment_collection.payment_sessions.find(s => s.provider_id === 'pp_razorpay');
-        // Waits for the Razorpay modal to succeed and the payment to be
-        // verified server-side — only then is the cart completed below.
-        // Rejects (modal dismissed / payment.failed) propagate straight to
-        // checkout.js's catch block as a human-readable message.
-        await payWithRazorpay(session, cartId, orderPayload);
-      }
+      const sessionData = await medusaFetch(`/store/payment-collections/${payCollectionId}/payment-sessions`, {
+        method: 'POST',
+        body: JSON.stringify({ provider_id: 'pp_razorpay' }),
+      });
+      const session = sessionData.payment_collection.payment_sessions.find(s => s.provider_id === 'pp_razorpay');
+      // Waits for the Razorpay modal to succeed and the payment to be
+      // verified server-side — only then is the cart completed below.
+      // Rejects (modal dismissed / payment.failed) propagate straight to
+      // checkout.js's catch block as a human-readable message.
+      await payWithRazorpay(session, cartId, orderPayload);
 
       const completeData = await medusaFetch(`/store/carts/${cartId}/complete`, { method: 'POST' });
       if (completeData.type !== 'order') {
