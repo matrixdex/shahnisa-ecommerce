@@ -410,17 +410,20 @@ function renderLoadError() {
 document.addEventListener('DOMContentLoaded', async () => {
   const slug = new URLSearchParams(location.search).get('slug');
   if (!slug) { renderNotFound(); return; }
+  showPageLoader('piece');
   let product;
   try {
     product = await Api.getProductBySlug(slug);
   } catch (err) {
     console.error('Could not load product', err);
     renderLoadError();
+    hidePageLoader();
     return;
   }
-  if (!product) { renderNotFound(); return; }
+  if (!product) { renderNotFound(); hidePageLoader(); return; }
   currentProduct = product;
   renderPDP(product);
+  hidePageLoader();
   renderRelated(product);
   wireReveal();
 });

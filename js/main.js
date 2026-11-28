@@ -61,6 +61,38 @@ function lineThumb(l) {
     : patternCard(l.stitch);
 }
 
+/* ── Page loader ───────────────────────────────────────────── */
+/** Covers the page (below the header) with the home page's paisley stitch,
+    looping, centred in the viewport, with "Loading <what>" under it.
+    `what` is 'piece', 'products' or 'collection'. */
+function showPageLoader(what) {
+  hidePageLoader(true);
+  const el = document.createElement('div');
+  el.className = 'page-loader';
+  el.id = 'pageLoader';
+  el.setAttribute('role', 'status');
+  el.style.background = getComputedStyle(document.body).backgroundColor;
+  el.innerHTML = `
+    <svg viewBox="0 0 200 260" fill="none" aria-hidden="true">
+      <path class="pl-path" pathLength="1" d="M100,14 C146,14 168,60 156,104 C147,138 118,152 104,184 C95,204 103,222 122,226 C104,238 74,231 70,208 C66,185 84,167 98,149 C112,131 108,103 84,94 C65,87 49,99 53,118 C42,104 46,79 70,73 C90,68 99,49 88,36 C93,26 100,14 100,14 Z"/>
+      <circle class="pl-dot" cx="100" cy="14" r="3.4"/>
+      <circle class="pl-dot" cx="53" cy="118" r="3.4"/>
+      <circle class="pl-dot" cx="122" cy="226" r="3.4"/>
+    </svg>
+    <p class="page-loader-label">Loading ${what}</p>`;
+  document.body.appendChild(el);
+}
+
+/** Fades the page loader out (or removes it at once when `instant`). */
+function hidePageLoader(instant) {
+  const el = document.getElementById('pageLoader');
+  if (!el) return;
+  el.removeAttribute('id');
+  if (instant) { el.remove(); return; }
+  el.classList.add('done');
+  setTimeout(() => el.remove(), 300);
+}
+
 /* ── Toasts ────────────────────────────────────────────────── */
 function ensureToastStack() {
   let stack = document.querySelector('.toast-stack');

@@ -260,6 +260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.getElementById('clearFilters').addEventListener('click', clearAll);
   wireMobileFilters();
+  showPageLoader(state.collection ? 'collection' : 'products');
 
   try {
     // Products and collections don't depend on each other — fetching them
@@ -278,7 +279,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         <h3>Couldn't load the catalog</h3>
         <p>If you opened this page directly as a file, run a local server instead. See README.md.</p>
       </div>`;
+    hidePageLoader();
     return;
   }
-  refresh();
+  try { await refresh(); } finally { hidePageLoader(); }
 });
