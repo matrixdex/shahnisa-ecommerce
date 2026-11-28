@@ -13,7 +13,7 @@ let shippingOptionsList = [];
 function renderEmptyCheckout() {
   document.getElementById('checkoutContainer').innerHTML = `
     <div class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16l-1.4 11a2 2 0 01-2 1.8H7.4a2 2 0 01-2-1.8L4 8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.2 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-7.3H6.1"/><circle cx="9.6" cy="19.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.2" cy="19.8" r="1.4" fill="currentColor" stroke="none"/></svg>
       <h3>Your cart is empty</h3>
       <p>Add something beautiful before checking out.</p>
       <a href="shop.html" class="btn btn-fill">Shop All</a>
