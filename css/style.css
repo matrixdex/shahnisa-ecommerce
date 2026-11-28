@@ -529,8 +529,8 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .product-tag.sale { background: var(--rose); color: var(--white); }
 .product-info { padding-top: 1.15rem; flex: 1; display: flex; flex-direction: column; }
 .product-info .stitch-label { font-family: var(--sans); font-size: var(--fs-1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); }
-.product-info h3 { font-family: var(--sans); font-weight: 500; font-size: var(--fs-2); line-height: 1.3; color: var(--ink); margin: 0.25rem 0 0.65rem; }
-.product-info .price { font-family: var(--price); font-weight: 500; font-size: var(--fs-2); color: var(--ink); }
+.product-info h3 { font-family: var(--sans); font-weight: 400; font-size: var(--fs-2); line-height: 1.3; color: var(--ink); margin: 0.25rem 0 0.65rem; }
+.product-info .price { font-family: var(--price); font-weight: 400; font-size: var(--fs-2); color: var(--ink); }
 /* Always-visible Add to Cart / Buy Now pair below the price — replaces
    the old hover-only Quick Add overlay, so the actions are reachable on
    touch devices without a hover state too. Both size to their own
