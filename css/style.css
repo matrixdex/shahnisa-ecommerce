@@ -13,6 +13,8 @@
 @font-face { font-family: 'Hanken Grotesk'; src: url('../assets/fonts/HankenGrotesk-Italic-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Space Mono'; src: url('../assets/fonts/SpaceMono-Regular.ttf'); font-weight: 400; }
 @font-face { font-family: 'Space Mono'; src: url('../assets/fonts/SpaceMono-Bold.ttf'); font-weight: 700; }
+/* Geist (SIL Open Font License, see assets/fonts/Geist-OFL.txt) — used for prices only */
+@font-face { font-family: 'Geist'; src: url('../assets/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
   /* Type scale — the only five text sizes on the site (the home hero wordmark
@@ -41,6 +43,7 @@
   --line-soft: rgba(30,36,31,0.08);
 
   --display: 'Italiana', 'Georgia', serif;
+  --price: 'Geist', 'Hanken Grotesk', sans-serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
   --mono: 'Space Mono', 'Courier New', monospace;
 
@@ -108,7 +111,9 @@ h3 { font-size: var(--fs-3); }
 }
 .on-dark { color: var(--bone); }
 .on-dark h1, .on-dark h2, .on-dark h3 { color: var(--bone); }
-.price { font-family: var(--mono); font-weight: 700; }
+.price { font-weight: 600; }
+/* Every price on the site is set in Geist, with tabular figures so amounts line up */
+.price, .cart-line-price, .cart-subtotal strong, .summary-line-price, .summary-totals .row span:last-child, .search-result-meta, .radio-card .amount { font-family: var(--price); font-variant-numeric: tabular-nums; }
 .price .compare { font-weight: 400; color: var(--ink-faint); text-decoration: line-through; margin-right: 0.5em; }
 
 section { padding: clamp(3rem, 7vw, 6rem) 0; }
@@ -408,11 +413,11 @@ html.nav-open { overflow: hidden; }
 .qty-stepper button { width: 26px; height: 26px; font-size: var(--fs-1); }
 .qty-stepper span { min-width: 24px; text-align: center; font-family: var(--mono); font-size: var(--fs-1); }
 .cart-line-remove { font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-top: 0.6rem; border-bottom: 1px solid currentColor; align-self: flex-start; }
-.cart-line-price { font-family: var(--mono); font-size: var(--fs-1); font-weight: 700; text-align: right; white-space: nowrap; }
+.cart-line-price { font-size: var(--fs-1); font-weight: 600; text-align: right; white-space: nowrap; }
 .cart-empty { text-align: center; padding: 3rem 1rem; color: var(--ink-muted); }
 .cart-drawer-foot { padding: 1.4rem 1.5rem 1.6rem; }
 .cart-subtotal { display: flex; justify-content: space-between; font-size: var(--fs-1); margin-bottom: 1rem; }
-.cart-subtotal strong { font-family: var(--mono); }
+.cart-subtotal strong { font-weight: 600; }
 .cart-note { font-size: var(--fs-1); color: var(--ink-muted); text-align: center; margin-top: 0.7rem; }
 
 /* ── Toast ─────────────────────────────────────────────────── */
@@ -450,7 +455,7 @@ html.nav-open { overflow: hidden; }
 .search-result-row:hover { background: var(--ivory-deep); }
 .search-result-thumb { width: 48px; height: 60px; border-radius: var(--radius-sm); overflow: hidden; flex-shrink: 0; }
 .search-result-name { font-size: var(--fs-1); font-weight: 600; }
-.search-result-meta { font-family: var(--mono); font-size: var(--fs-1); color: var(--ink-muted); }
+.search-result-meta { font-size: var(--fs-1); color: var(--ink-muted); }
 .search-empty { color: var(--ink-muted); font-size: var(--fs-1); margin-top: 1.5rem; }
 
 /* ── Footer ────────────────────────────────────────────────── */
@@ -527,7 +532,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .product-info { padding-top: 0.9rem; flex: 1; display: flex; flex-direction: column; }
 .product-info .stitch-label { font-family: var(--sans); font-size: var(--fs-1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); }
 .product-info h3 { font-family: var(--sans); font-weight: 500; font-size: var(--fs-2); color: var(--ink); margin: 0.25rem 0 0.35rem; }
-.product-info .price { font-family: var(--sans); font-weight: 500; font-size: var(--fs-2); color: var(--ink); }
+.product-info .price { font-family: var(--price); font-weight: 500; font-size: var(--fs-2); color: var(--ink); }
 /* Always-visible Add to Cart / Buy Now pair below the price — replaces
    the old hover-only Quick Add overlay, so the actions are reachable on
    touch devices without a hover state too. Both size to their own
@@ -632,7 +637,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .radio-card input { width: auto; }
 .radio-card .label { font-size: var(--fs-1); font-weight: 600; }
 .radio-card .sub { font-size: var(--fs-1); color: var(--ink-muted); margin-top: 0.15rem; }
-.radio-card .amount { font-family: var(--mono); font-weight: 700; font-size: var(--fs-1); }
+.radio-card .amount { font-weight: 600; font-size: var(--fs-1); }
 
 .tab-row { display: flex; gap: 0.6rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
 .tab-btn {
@@ -771,7 +776,6 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .pdp-info .stitch-label { font-family: var(--mono); font-size: var(--fs-1); letter-spacing: 0.07em; text-transform: uppercase; color: var(--gold-deep); }
 .pdp-info h1 { font-size: var(--fs-4); margin: 0.4rem 0 0.7rem; }
 .pdp-price { font-size: var(--fs-2); margin-bottom: 1.5rem; }
-.pdp-currency { font-family: var(--sans), sans-serif; font-weight: 600; }
 .variant-group { margin-bottom: 1.6rem; }
 .variant-label { display: flex; justify-content: space-between; font-size: var(--fs-1); font-weight: 600; margin-bottom: 0.75rem; }
 .variant-label .selected-value { color: var(--ink-muted); font-weight: 400; }
@@ -828,7 +832,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .summary-line-thumb { width: 56px; aspect-ratio: 3/4; border-radius: var(--radius-sm); overflow: hidden; position: relative; }
 .summary-line-name { font-size: var(--fs-1); font-weight: 600; }
 .summary-line-meta { font-size: var(--fs-1); color: var(--ink-muted); margin-top: 0.2rem; }
-.summary-line-price { font-family: var(--mono); font-size: var(--fs-1); font-weight: 700; white-space: nowrap; }
+.summary-line-price { font-size: var(--fs-1); font-weight: 600; white-space: nowrap; }
 .summary-line-qty-row { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.6rem; }
 .summary-line-remove {
   display: flex; align-items: center; justify-content: center;
@@ -841,8 +845,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .summary-totals { display: flex; flex-direction: column; gap: 0.65rem; padding-top: 0.5rem; }
 .summary-totals .row { display: flex; justify-content: space-between; font-size: var(--fs-1); color: var(--ink-soft); }
 .summary-totals .row.discount { color: var(--rose-deep); }
-.summary-totals .row.total { font-size: var(--fs-1); font-weight: 700; color: var(--ink); padding-top: 0.8rem; border-top: 1px solid var(--line); margin-top: 0.4rem; }
-.summary-totals .row.total span:last-child { font-family: var(--mono); }
+.summary-totals .row.total { font-size: var(--fs-1); font-weight: 600; color: var(--ink); padding-top: 0.8rem; border-top: 1px solid var(--line); margin-top: 0.4rem; }
 
 @media (max-width: 900px) {
   .checkout-layout { grid-template-columns: 1fr; gap: 2rem; }
