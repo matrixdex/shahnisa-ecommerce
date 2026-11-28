@@ -197,6 +197,8 @@
     };
   }
 
+  const byNewest = (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '');
+
   let _loadCatalogPromise = null;
   async function loadCatalog() {
     if (_catalogCache) return _catalogCache;
@@ -261,8 +263,9 @@
         case 'price-asc': items.sort((a, b) => a.price - b.price); break;
         case 'price-desc': items.sort((a, b) => b.price - a.price); break;
         case 'rating': items.sort((a, b) => b.rating - a.rating); break;
-        case 'newest': items.sort((a, b) => (b.isNew === a.isNew) ? 0 : b.isNew ? 1 : -1); break;
-        default: break; // 'featured' — catalog order
+        // 'featured' has no hand-picked order yet, so it leads with the latest pieces too
+        // (Medusa returns the catalogue oldest-first)
+        default: items.sort(byNewest); break; // 'newest' and 'featured'
       }
       return items;
     },
@@ -286,7 +289,7 @@
     /** Most recently added pieces first. */
     async getNewArrivals(limit = 8) {
       const items = await loadCatalog();
-      return [...items].sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || '')).slice(0, limit);
+      return [...items].sort(byNewest).slice(0, limit);
     },
 
     /* ── Checkout ──────────────────────────────────────────── */
