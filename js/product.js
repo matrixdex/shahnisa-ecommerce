@@ -68,10 +68,10 @@ function renderPDP(p) {
   document.getElementById('pdpRoot').innerHTML = `
     <div class="pdp">
       <div class="pdp-gallery">
-        <div class="pdp-gallery-main ${p.images.length ? 'zoomable' : ''}" id="galleryMain">${p.images.length ? `<img class="product-photo" id="galleryMainImg" src="${p.images[0]}" alt="${p.name}">` : patternCard(p.stitch)}${tag}</div>
+        <div class="pdp-gallery-main ${p.images.length ? 'zoomable' : ''}" id="galleryMain">${p.images.length ? `<img class="product-photo" id="galleryMainImg" src="${sizedPhoto(p, p.images[0], 960)}" alt="${p.name}" decoding="async">` : patternCard(p.stitch)}${tag}</div>
         <div class="pdp-thumbs" id="galleryThumbs">
           ${p.images.length ? p.images.map((src, i) => `
-            <div class="pdp-thumb ${i === 0 ? 'active' : ''}"><img class="product-photo" src="${src}" alt="${p.name} ${i + 1}"></div>
+            <div class="pdp-thumb ${i === 0 ? 'active' : ''}"><img class="product-photo" src="${sizedPhoto(p, src, 480)}" alt="${p.name} ${i + 1}" loading="lazy" decoding="async"></div>
           `).join('') : GALLERY_VIEWS.map((v, i) => `
             <div class="pdp-thumb ${i === 0 ? 'active' : ''}" data-view="${v}">${patternCard(p.stitch)}</div>
           `).join('')}
@@ -84,7 +84,7 @@ function renderPDP(p) {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
         <div class="pdp-lightbox-frame">
-          <img class="pdp-lightbox-img" id="lightboxImg" src="${p.images[0]}" alt="${p.name}">
+          <img class="pdp-lightbox-img" id="lightboxImg" src="${p.images[0]}" alt="${p.name}" loading="lazy" decoding="async">
         </div>
       </div>` : ''}
 
@@ -174,9 +174,9 @@ function showGalleryImage(p, index) {
   currentImageIndex = ((index % p.images.length) + p.images.length) % p.images.length;
   const src = p.images[currentImageIndex];
   const mainImg = document.getElementById('galleryMainImg');
-  if (mainImg) mainImg.src = src;
+  if (mainImg) mainImg.src = sizedPhoto(p, src, 960);
   const lightboxImg = document.getElementById('lightboxImg');
-  if (lightboxImg) lightboxImg.src = src;
+  if (lightboxImg) lightboxImg.src = src; // full-resolution original for zooming
   document.querySelectorAll('#galleryThumbs .pdp-thumb').forEach((t, i) => t.classList.toggle('active', i === currentImageIndex));
 }
 
@@ -231,7 +231,7 @@ function swipeToImage(p, direction) {
   if (!p.images.length || p.images.length < 2) return;
   currentImageIndex = ((currentImageIndex + direction) % p.images.length + p.images.length) % p.images.length;
   const src = p.images[currentImageIndex];
-  animateImageSwap(document.getElementById('galleryMainImg'), src, direction);
+  animateImageSwap(document.getElementById('galleryMainImg'), sizedPhoto(p, src, 960), direction);
   animateImageSwap(document.getElementById('lightboxImg'), src, direction);
   document.querySelectorAll('#galleryThumbs .pdp-thumb').forEach((t, i) => t.classList.toggle('active', i === currentImageIndex));
 }

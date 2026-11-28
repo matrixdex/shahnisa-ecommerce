@@ -177,6 +177,8 @@
       slug: p.handle,
       name: p.title,
       images,
+      // {originalUrl: {'480': webpUrl, '960': webpUrl}} — smaller WebP copies of each photo
+      imageSizes: (m.imageSizes && typeof m.imageSizes === 'object') ? m.imageSizes : {},
       thumbnail,
       category: p.type ? p.type.value : '',
       material: p.material || '',
@@ -205,12 +207,12 @@
     if (_catalogCache) return _catalogCache;
     if (!_loadCatalogPromise) {
       _loadCatalogPromise = (async () => {
-        const cached = readSessionCache('shahnisa_catalog_v2');
+        const cached = readSessionCache('shahnisa_catalog_v3');
         if (cached) { _catalogCache = cached; return _catalogCache; }
         const regionId = await getRegionId();
         const data = await medusaFetch(`/store/products?region_id=${regionId}&limit=100&fields=${encodeURIComponent(PRODUCT_FIELDS)}`);
         _catalogCache = data.products.map(mapProduct);
-        writeSessionCache('shahnisa_catalog_v2', _catalogCache, CATALOG_CACHE_TTL_MS);
+        writeSessionCache('shahnisa_catalog_v3', _catalogCache, CATALOG_CACHE_TTL_MS);
         return _catalogCache;
       })();
     }

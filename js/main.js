@@ -35,8 +35,21 @@ function patternCard(stitch) {
 function productMedia(p, index = 0) {
   const src = p.images && p.images[index];
   return src
-    ? `<img class="product-photo" src="${src}" alt="${p.name || ''}" loading="lazy">`
+    ? `<img class="product-photo" src="${sizedPhoto(p, src, 960)}"${photoSrcset(p, src)} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" alt="${p.name || ''}" loading="lazy" decoding="async">`
     : patternCard(p.stitch);
+}
+
+/** The WebP copy of photo `src` at width `w` (480 or 960) when one has been
+    generated (product.metadata.imageSizes), otherwise the original upload. */
+function sizedPhoto(p, src, w) {
+  const s = p && p.imageSizes && p.imageSizes[src];
+  return (s && s[w]) || src;
+}
+
+/** ` srcset="…480w, …960w"` for photo `src`, or '' when no WebP copies exist. */
+function photoSrcset(p, src) {
+  const s = p && p.imageSizes && p.imageSizes[src];
+  return s && s[480] && s[960] ? ` srcset="${s[480]} 480w, ${s[960]} 960w"` : '';
 }
 
 /** Cart/order-summary line thumbnail — Medusa's own small "thumbnail" image
