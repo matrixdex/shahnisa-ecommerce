@@ -883,6 +883,8 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .legal-body li { margin-bottom: 0.5rem; }
 .legal-body strong { color: var(--ink); font-weight: 600; }
 .legal-body a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
+/* Legal pages set their headings in the body sans, not Italiana; site chrome (logo, menus) is unchanged. */
+.legal-page .shop-head h1, .legal-body h2 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.01em; -webkit-text-stroke: 0; }
 
 /* ============================================================
    Fluid-interface polish
