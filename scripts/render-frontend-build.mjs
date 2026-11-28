@@ -24,6 +24,7 @@ const PAGES = [
   'our-craft.html',
   'privacy.html',
   'terms.html',
+  'disclaimer.html',
 ]
 const DIRS = ['assets', 'css', 'js', 'data', 'partials']
 // Browsers ask for /favicon.ico at the site root even when a page names its own icon
