@@ -91,7 +91,7 @@ function renderPDP(p) {
       <div class="pdp-info">
         <h1>${p.name}</h1>
         <p class="pdp-description">${p.description}</p>
-        <div class="pdp-price price" id="pdpPrice"><span id="pdpPriceValue">${Api.money(p.price)}</span></div>
+        <div class="pdp-price price" id="pdpPrice"><span id="pdpPriceValue">${pdpPriceHTML(p.price)}</span></div>
 
         ${p.colors.length ? `
         <div class="variant-group">
@@ -163,7 +163,13 @@ function updatePriceDisplay(p) {
     (!p.sizes.length || v.size === selectedSize)
   );
   const price = (match && match.price != null) ? match.price : p.price;
-  document.getElementById('pdpPriceValue').textContent = Api.money(price);
+  document.getElementById('pdpPriceValue').innerHTML = pdpPriceHTML(price);
+}
+
+/** Price markup with the ₹ sign in its own span: Space Mono draws ₹ short
+    and flat-topped next to its digits, so it's set in a sans face instead. */
+function pdpPriceHTML(amount) {
+  return Api.money(amount).replace('₹', '<span class="pdp-currency">₹</span>');
 }
 
 /** Shows image `index` of the product (wrapping around at either end) in
