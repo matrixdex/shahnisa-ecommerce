@@ -487,10 +487,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .footer-copyright { display: contents; }
 .footer-rights { position: absolute; left: 50%; transform: translateX(-50%); }
 .payment-icons { display: flex; gap: 0.6rem; }
-.payment-icons span {
-  font-family: var(--mono); font-size: var(--fs-1); letter-spacing: 0.04em;
-  border: 1px solid var(--gold-soft); border-radius: 3px; padding: 0.25rem 0.5rem;
-}
+.payment-icons svg { width: 44px; height: 28px; display: block; }
 @media (max-width: 900px) {
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1/-1; }
