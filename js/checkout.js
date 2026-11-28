@@ -93,7 +93,7 @@ async function applyShippingAndRefresh() {
 
 function renderPaymentFields() {
   const el = document.getElementById('paymentFields');
-  el.innerHTML = `<p style="font-size:1rem; color:var(--ink-muted);">Clicking "Place Order" opens a secure Razorpay window. Pay by card, UPI, netbanking or wallet there.</p>`;
+  el.innerHTML = `<p style="font-size:var(--fs-1); color:var(--ink-muted);">Clicking "Place Order" opens a secure Razorpay window. Pay by card, UPI, netbanking or wallet there.</p>`;
 }
 
 function wirePromo() {

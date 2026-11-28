@@ -17,7 +17,7 @@ function renderConfirmation(order) {
       <div class="confirm-check">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h1 style="font-size:clamp(1.9rem,4vw,2.6rem);">Your order is confirmed</h1>
+      <h1 style="font-size:var(--fs-4);">Your order is confirmed</h1>
       <p style="color:var(--ink-muted); margin-top:0.75rem;">A confirmation would normally be emailed to <strong>${order.contact.email}</strong>. Expect delivery by <strong>${eta.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</strong>.</p>
       <div class="confirm-order-id">Order ${order.orderId} &middot; placed ${placed.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
     </div>
@@ -53,8 +53,8 @@ function renderConfirmation(order) {
       </div>
 
       <div>
-        <h2 style="font-size:1.05rem; margin-bottom:1rem;">Shipping To</h2>
-        <p style="font-size:1rem; color:var(--ink-soft); line-height:1.8;">
+        <h2 style="font-size:var(--fs-1); margin-bottom:1rem;">Shipping To</h2>
+        <p style="font-size:var(--fs-1); color:var(--ink-soft); line-height:1.8;">
           ${addr.fullName}<br>
           ${addr.address1}${addr.address2 ? ', ' + addr.address2 : ''}<br>
           ${addr.city}, ${addr.state} ${addr.pincode}<br>

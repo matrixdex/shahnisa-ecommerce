@@ -10,7 +10,7 @@ function renderAuthGate() {
   const root = document.getElementById('accountRoot');
   root.innerHTML = `
     <div class="text-center" style="margin-bottom:2.5rem;">
-      <h1 style="font-size:clamp(1.8rem,3.5vw,2.4rem);">${authMode === 'login' ? 'Sign In' : 'Create an Account'}</h1>
+      <h1 style="font-size:var(--fs-4);">${authMode === 'login' ? 'Sign In' : 'Create an Account'}</h1>
     </div>
     <div class="auth-card">
       <div class="tab-row" style="justify-content:center;">
@@ -109,8 +109,8 @@ async function renderDashboard() {
         </div>
         <div id="panel-details" style="display:none;">
           <h2 style="margin-bottom:1.5rem;">Account Details</h2>
-          <p style="font-size:1rem; color:var(--ink-soft);"><strong>Email:</strong> ${session.email}</p>
-          ${session.name ? `<p style="font-size:1rem; color:var(--ink-soft); margin-top:0.5rem;"><strong>Name:</strong> ${session.name}</p>` : ''}
+          <p style="font-size:var(--fs-1); color:var(--ink-soft);"><strong>Email:</strong> ${session.email}</p>
+          ${session.name ? `<p style="font-size:var(--fs-1); color:var(--ink-soft); margin-top:0.5rem;"><strong>Name:</strong> ${session.name}</p>` : ''}
         </div>
       </div>
     </div>
