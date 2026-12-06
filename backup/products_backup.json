@@ -1,0 +1,1905 @@
+{
+  "format": "shahnisa-products-backup",
+  "version": 1,
+  "exported_at": "2026-12-06T06:18:56+00:00",
+  "source": "https://shahnisa-backend.onrender.com (Medusa 2.19)",
+  "counts": {
+    "live": 26,
+    "deleted": 1
+  },
+  "how_to_restore": [
+    "Each item's 'payload' is a Medusa v2 Admin 'create product' body. Send it unchanged: POST /admin/products with Content-Type: application/json.",
+    "type_id, collection_id, categories, tags, sales_channels and shipping_profile_id point at records in the current store. If you restore into a new store, these IDs change: look up each name in 'references' and replace the ID with the new store's ID first.",
+    "Images are links to img.shahnisa.com (Cloudflare R2). They work as long as the files stay in the bucket.",
+    "A product whose handle already exists cannot be created again. Delete or rename the existing product first.",
+    "Prices are in major units (amount 8000 with currency_code inr = Rs 8,000). Variants do not track stock (manage_inventory is false), so no inventory levels are needed."
+  ],
+  "references": {
+    "sales_channels": {
+      "sc_01M0RC4EBD6KJ864G5DX5MKRRJ": "Shahnisa"
+    },
+    "shipping_profiles": {
+      "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF": "Default Shipping Profile"
+    },
+    "product_types": {
+      "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK": "Kurtas",
+      "ptyp_01M0RC50ZS8E3RAN4F12FK946C": "Suit Sets",
+      "ptyp_01M8DY947ZYR57M5J637D6KCRN": "Kurta Sets",
+      "ptyp_01M0RC50ZSZR2W151XZCTMT4P5": "Sarees",
+      "ptyp_01M0RC50ZSZ8D97FFXJ7GR9FQA": "Dupattas",
+      "ptyp_01M8DYAW3TTRNZKCRY7708MM42": "Shawls"
+    },
+    "collections": {
+      "pcol_01M0RC5042WA7HJSXVPBCJN5MS": {
+        "title": "Jaali Lattice",
+        "handle": "jaali"
+      },
+      "pcol_01M8DYJRY5B3EH45VMZEKXT2H7": {
+        "title": "Mukhaish",
+        "handle": "mukhaish"
+      }
+    },
+    "categories": {},
+    "tags": {}
+  },
+  "products": [
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M0RC51PXTFSJPB8SC37SNTZ6",
+      "original_created_at": "2026-08-23T22:34:10.209Z",
+      "payload": {
+        "title": "Jamuni Paisley Kurti",
+        "handle": "safed-jamuni-kurta",
+        "status": "published",
+        "description": "A classic white kurti with violet paisley and florals motifs. Taipchi and Muthra stitches lend detail to paisley patterns on neckline. Floral motifs across the kurti. Pure cotton for everyday wear.",
+        "thumbnail": "https://img.shahnisa.com/65EBF715-2799-40E4-B1A3-18D0C8F14BCB-01M1Z6HG9790FCJZ09WJMG1JEV.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Cotton",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/65EBF715-2799-40E4-B1A3-18D0C8F14BCB-01M1Z6HG9790FCJZ09WJMG1JEV.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/IMG_0346-01M1Z6J49RK60P8CN0NXQFS9YT.jpeg"
+          },
+          {
+            "url": "https://img.shahnisa.com/IMG_0348-01M1Z6JE9C33Z7VBBSBZWHA70M.jpeg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Hand wash cold with mild detergent. Dry flat in shade. Iron on reverse over a muslin cloth.",
+          "fabric": "Pure Cotton",
+          "stitch": "Taipchi & Muthra",
+          "imageSizes": {
+            "https://img.shahnisa.com/IMG_0346-01M1Z6J49RK60P8CN0NXQFS9YT.jpeg": {
+              "480": "https://img.shahnisa.com/safed-jamuni-kurta-22d2ebebaa-480-01M8J3N883R2GBB1XTZRH1A4RZ.webp",
+              "960": "https://img.shahnisa.com/safed-jamuni-kurta-22d2ebebaa-960-01M8J3N884BNVA7FGPWDHJGEMN.webp"
+            },
+            "https://img.shahnisa.com/IMG_0348-01M1Z6JE9C33Z7VBBSBZWHA70M.jpeg": {
+              "480": "https://img.shahnisa.com/safed-jamuni-kurta-f1366f9f9d-480-01M8J3N885P330YMJZHTFQM3XP.webp",
+              "960": "https://img.shahnisa.com/safed-jamuni-kurta-f1366f9f9d-960-01M8J3N8854PDVPHQP34FM560T.webp"
+            },
+            "https://img.shahnisa.com/65EBF715-2799-40E4-B1A3-18D0C8F14BCB-01M1Z6HG9790FCJZ09WJMG1JEV.jpg": {
+              "480": "https://img.shahnisa.com/safed-jamuni-kurta-c158fc5219-480-01M8J3N8825B3ZGSQSZ6ZBHE1D.webp",
+              "960": "https://img.shahnisa.com/safed-jamuni-kurta-c158fc5219-960-01M8J3N88352FXQQYG0Y23ERY3.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow, with taipchi and muthra stitches tracing the violet paisleys at the neckline."
+        },
+        "options": [
+          {
+            "title": "Size",
+            "values": [
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White / L",
+            "sku": "P01-WHITE-L",
+            "manage_inventory": true,
+            "allow_backorder": false,
+            "options": {
+              "Size": "L",
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 2500
+              }
+            ]
+          },
+          {
+            "title": "White / S",
+            "sku": "P01-WHITE-S",
+            "manage_inventory": true,
+            "allow_backorder": false,
+            "options": {
+              "Size": "S",
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 2500
+              }
+            ]
+          },
+          {
+            "title": "White / M",
+            "sku": "P01-WHITE-M",
+            "manage_inventory": true,
+            "allow_backorder": false,
+            "options": {
+              "Size": "M",
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 2500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M1Z8Y5SE9JHAZT9ZXBEQF4GZ",
+      "original_created_at": "2026-09-08T01:08:21.938Z",
+      "payload": {
+        "title": "Sunhera",
+        "handle": "sunhera",
+        "status": "published",
+        "subtitle": "Semi-stitched",
+        "description": "An intricate piece with white chikankari floral motifs and gold Kasab jaali on pure golden Moonga silk. Moonga silk is a luxurious silk with a natural golden-yellow shimmer. Lustrous yet understated, this golden suit comes with a stole embroidered with floral white motifs. Semi-stitched, this one-off Shahnisa piece is tailored to fit you perfectly.",
+        "thumbnail": "https://img.shahnisa.com/sunhera-1-01M8J3AB5K1XJWYS2W56S70GV9.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Moonga Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/sunhera-1-01M8J3AB5K1XJWYS2W56S70GV9.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/sunhera-2-01M8J3AB5R5WEQSDQ3CPC34510.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/sunhera-3-01M8J3AB8KW173ADWAV5Y3XC5Y.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/sunhera-4-01M8J3AB8K2635HVKDDWPB5PVV.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "collection_id": "pcol_01M0RC5042WA7HJSXVPBCJN5MS",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only. Store folded in a muslin cloth, away from direct sunlight, so the kasab keeps its shine.",
+          "fabric": "Moonga Silk",
+          "stitch": "Kasab Jaali",
+          "imageSizes": {
+            "https://img.shahnisa.com/sunhera-1-01M8J3AB5K1XJWYS2W56S70GV9.jpg": {
+              "480": "https://img.shahnisa.com/sunhera-99550aab9c-480-01M8J3NCDMAQN7EWD845VW76PZ.webp",
+              "960": "https://img.shahnisa.com/sunhera-99550aab9c-960-01M8J3NCDMFM1A96N5F89YRWXF.webp"
+            },
+            "https://img.shahnisa.com/sunhera-2-01M8J3AB5R5WEQSDQ3CPC34510.jpg": {
+              "480": "https://img.shahnisa.com/sunhera-cb7a3d1aca-480-01M8J3NCDM01XYVR2SMK8EGFQE.webp",
+              "960": "https://img.shahnisa.com/sunhera-cb7a3d1aca-960-01M8J3NCDPVT60M6TQHSAMS4VK.webp"
+            },
+            "https://img.shahnisa.com/sunhera-3-01M8J3AB8KW173ADWAV5Y3XC5Y.jpg": {
+              "480": "https://img.shahnisa.com/sunhera-bfe7b7aa60-480-01M8J3NCDP1W66QV0YJ5Q145A5.webp",
+              "960": "https://img.shahnisa.com/sunhera-bfe7b7aa60-960-01M8J3NCDPVE6PH1D8M3TTRX0G.webp"
+            },
+            "https://img.shahnisa.com/sunhera-4-01M8J3AB8K2635HVKDDWPB5PVV.jpg": {
+              "480": "https://img.shahnisa.com/sunhera-5ed6d69086-480-01M8J3NCDP2SS2Z7KBYTEWBJZJ.webp",
+              "960": "https://img.shahnisa.com/sunhera-5ed6d69086-960-01M8J3NCDPZG81FRSBNGA0NCGB.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow: white floral chikankari with golden kasab haath jaali, worked entirely by hand on moonga silk."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Gold"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Gold",
+            "sku": "12-GOLD",
+            "manage_inventory": false,
+            "allow_backorder": true,
+            "options": {
+              "Colour": "Gold"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 9000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY7ZDY4CGXEGE225JJAX2N",
+      "original_created_at": "2026-11-27T07:24:16.284Z",
+      "payload": {
+        "title": "Ivory Mul Chanderi Mukaish Suit",
+        "handle": "ivory-mul-chanderi-mukaish-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure mul chanderi with chikankari and mukaish. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY7X9M8TQ2NVQ2KK3SVP5W.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY7X9M8TQ2NVQ2KK3SVP5W.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Mukaish",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY7X9M8TQ2NVQ2KK3SVP5W.jpg": {
+              "480": "https://img.shahnisa.com/ivory-mul-chanderi-mukaish-suit-c8c8462eaa-480-01M8J3NH2XN7GV614HVN10S440.webp",
+              "960": "https://img.shahnisa.com/ivory-mul-chanderi-mukaish-suit-c8c8462eaa-960-01M8J3NH2YMZ20NHRVERAHS8M7.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ivory"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ivory",
+            "sku": "SH-02",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ivory"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 11500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY8YCGK1T362CE4CAHBMZE",
+      "original_created_at": "2026-11-27T07:24:47.889Z",
+      "payload": {
+        "title": "Moonga Silk Mukaish Suit",
+        "handle": "moonga-silk-mukaish-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure moonga silk with chikankari and mukaish. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY8WXK4NB4YFACWMFCFWDV.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Moonga Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY8WXK4NB4YFACWMFCFWDV.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Moonga Silk",
+          "stitch": "Mukaish",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY8WXK4NB4YFACWMFCFWDV.jpg": {
+              "480": "https://img.shahnisa.com/moonga-silk-mukaish-suit-cfc4df77c7-480-01M8J3NMAX1JF8RSFA3PKZK24G.webp",
+              "960": "https://img.shahnisa.com/moonga-silk-mukaish-suit-cfc4df77c7-960-01M8J3NMAYHQ6EDFTR98M88QG9.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ivory"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ivory",
+            "sku": "SH-03",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ivory"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 13500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9238B6KYNWKXSYJVM4HG",
+      "original_created_at": "2026-11-27T07:24:51.689Z",
+      "payload": {
+        "title": "Sage Green Mul Chanderi Suit",
+        "handle": "sage-green-mul-chanderi-suit",
+        "status": "published",
+        "description": "Unstitched suit in sage green mul chanderi with chikankari and embellishment.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY90KFZ9P2E4BVGZWW4AAG.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY90KFZ9P2E4BVGZWW4AAG.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Embellished",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY90KFZ9P2E4BVGZWW4AAG.jpg": {
+              "480": "https://img.shahnisa.com/sage-green-mul-chanderi-suit-e32accd357-480-01M8J3NQHAFVTGCFEF2XNGHX0B.webp",
+              "960": "https://img.shahnisa.com/sage-green-mul-chanderi-suit-e32accd357-960-01M8J3NQHAB66MN4P4S8BWCZY5.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Sage"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Sage",
+            "sku": "SH-04",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Sage"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 11000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY97N7JKYTQCQ39YVCBTX4",
+      "original_created_at": "2026-11-27T07:24:57.384Z",
+      "payload": {
+        "title": "White Mul Mukaish Shirt & Dupatta",
+        "handle": "white-mul-mukaish-shirt-dupatta",
+        "status": "published",
+        "description": "Unstitched chikan shirt and dupatta in white mul, with mukaish work.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY953NAS5AWFPBZYKB4AY1.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY953NAS5AWFPBZYKB4AY1.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/2-01M8DY953NAWX1837VA7BPQ0ZM.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/3-01M8DY953PMQAB0EBY3D9FY7J6.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M8DY947ZYR57M5J637D6KCRN",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul",
+          "stitch": "Mukaish",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY953NAS5AWFPBZYKB4AY1.jpg": {
+              "480": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-2b04457bda-480-01M8J3NV2PKH1EPXFAC44G90MJ.webp",
+              "960": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-2b04457bda-960-01M8J3NV2QJZNGSH0S9CYPMECZ.webp"
+            },
+            "https://img.shahnisa.com/2-01M8DY953NAWX1837VA7BPQ0ZM.jpg": {
+              "480": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-1b7231a582-480-01M8J3NV2QXCTGR9HHC1220GRN.webp",
+              "960": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-1b7231a582-960-01M8J3NV2QT1PGWS68ZTGHQ7WW.webp"
+            },
+            "https://img.shahnisa.com/3-01M8DY953PMQAB0EBY3D9FY7J6.jpg": {
+              "480": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-73bb2fb3d1-480-01M8J3NV2R4VHT6XRSVMB92BRS.webp",
+              "960": "https://img.shahnisa.com/white-mul-mukaish-shirt-dupatta-73bb2fb3d1-960-01M8J3NV2S4XKRE3XGWWM7NXFN.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White",
+            "sku": "SH-05",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 10500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9B2K1GKA2PWT653303XF",
+      "original_created_at": "2026-11-27T07:25:00.981Z",
+      "payload": {
+        "title": "Moonga Silk Pearl & Cutdana Suit",
+        "handle": "moonga-silk-pearl-cutdana-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure moonga silk with chikankari, pearl and cutdana work. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY99HNM1YCSVY1NCJ10BPE.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Moonga Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY99HNM1YCSVY1NCJ10BPE.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Moonga Silk",
+          "stitch": "Pearl & Cutdana",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY99HNM1YCSVY1NCJ10BPE.jpg": {
+              "480": "https://img.shahnisa.com/moonga-silk-pearl-cutdana-suit-ba49b932af-480-01M8J3P0WG35R4P8Q435CRBZSH.webp",
+              "960": "https://img.shahnisa.com/moonga-silk-pearl-cutdana-suit-ba49b932af-960-01M8J3P0WH1QJ4KFQQPE55FZ7C.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ivory"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ivory",
+            "sku": "SH-06",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ivory"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 14000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9EZM1PX779KQSMG8JVV2",
+      "original_created_at": "2026-11-27T07:25:04.885Z",
+      "payload": {
+        "title": "Charcoal Silk Haath Jaali Kurta",
+        "handle": "charcoal-silk-haath-jaali-kurta",
+        "status": "published",
+        "description": "Intricate chikankari with haath jaali on charcoal pure silk. Unstitched.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY9CX70TR8115FE9HNK0CG.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Pure Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY9CX70TR8115FE9HNK0CG.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "collection_id": "pcol_01M0RC5042WA7HJSXVPBCJN5MS",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Pure Silk",
+          "stitch": "Jaali",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY9CX70TR8115FE9HNK0CG.jpg": {
+              "480": "https://img.shahnisa.com/charcoal-silk-haath-jaali-kurta-c6846024a5-480-01M8J3P4EPKENCRDYV20YQ2Q1F.webp",
+              "960": "https://img.shahnisa.com/charcoal-silk-haath-jaali-kurta-c6846024a5-960-01M8J3P4EPF3HAZDGPW77X7QND.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Charcoal"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Charcoal",
+            "sku": "SH-07",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Charcoal"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 12000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9JA6WGSZ1ASG8J7R02E5",
+      "original_created_at": "2026-11-27T07:25:08.296Z",
+      "payload": {
+        "title": "Unisex Linen Kurta",
+        "handle": "unisex-linen-kurta",
+        "status": "published",
+        "description": "Unstitched unisex kurta in linen, with a hand-embroidered chikankari placket.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY9GSTHMKXS309VCD1JTCN.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Linen",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY9GSTHMKXS309VCD1JTCN.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Linen",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY9GSTHMKXS309VCD1JTCN.jpg": {
+              "480": "https://img.shahnisa.com/unisex-linen-kurta-c46718d275-480-01M8J3P8AYZX9C8NX79FQ19Q3A.webp",
+              "960": "https://img.shahnisa.com/unisex-linen-kurta-c46718d275-960-01M8J3P8AZHFCF01FZMSXCBAQQ.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ash Grey"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ash Grey",
+            "sku": "SH-08",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ash Grey"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 8000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9NMA2R1Q1TWFBD8420KJ",
+      "original_created_at": "2026-11-27T07:25:11.691Z",
+      "payload": {
+        "title": "Chanderi Sequin & Pearl Suit",
+        "handle": "chanderi-sequin-pearl-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure chanderi with chikankari, sequins and pearl. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY9MBDHF7SBJS0TFRFCNV9.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Pure Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY9MBDHF7SBJS0TFRFCNV9.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Pure Chanderi",
+          "stitch": "Sequins & Pearl",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY9MBDHF7SBJS0TFRFCNV9.jpg": {
+              "480": "https://img.shahnisa.com/chanderi-sequin-pearl-suit-da89dddf8a-480-01M8J3PC9PP54G5T1ZMCX48E8F.webp",
+              "960": "https://img.shahnisa.com/chanderi-sequin-pearl-suit-da89dddf8a-960-01M8J3PC9P567EHGMXQNXY73R7.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Lime Green"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Lime Green",
+            "sku": "SH-09",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Lime Green"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 12500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9WF86KS6BFVKX13DKHQN",
+      "original_created_at": "2026-11-27T07:25:18.698Z",
+      "payload": {
+        "title": "Tissue Chanderi Daraz Suit",
+        "handle": "tissue-chanderi-daraz-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure soft tissue chanderi with intricate chikankari and daraz work. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY9V1TSRY3V977SC293FP7.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Tissue Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY9V1TSRY3V977SC293FP7.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/2-01M8DY9V1VYH4QV1QKMM77ZHEX.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Tissue Chanderi",
+          "stitch": "Daraz",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY9V1TSRY3V977SC293FP7.jpg": {
+              "480": "https://img.shahnisa.com/tissue-chanderi-daraz-suit-2ca55c7ed4-480-01M8J3PGRK394G00W2FKF9EDK9.webp",
+              "960": "https://img.shahnisa.com/tissue-chanderi-daraz-suit-2ca55c7ed4-960-01M8J3PGRMAP9RDQKC4BSMEQFM.webp"
+            },
+            "https://img.shahnisa.com/2-01M8DY9V1VYH4QV1QKMM77ZHEX.jpg": {
+              "480": "https://img.shahnisa.com/tissue-chanderi-daraz-suit-52fc993db4-480-01M8J3PGRMJZ8N8K4VQAFBXKFF.webp",
+              "960": "https://img.shahnisa.com/tissue-chanderi-daraz-suit-52fc993db4-960-01M8J3PGRPR4PF6VG7AESCXKZ1.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Beige"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Beige",
+            "sku": "SH-10",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Beige"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 12500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DY9ZFX1MN17HAYDJYM2G38",
+      "original_created_at": "2026-11-27T07:25:21.790Z",
+      "payload": {
+        "title": "Silk Kurta & Dupatta with Golden Daraz",
+        "handle": "silk-kurta-dupatta-with-golden-daraz",
+        "status": "published",
+        "description": "Unstitched kurta and dupatta in pure silk with intricate chikankari and golden daraz.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DY9Y2EE08ZC59CGBN70ET0.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Pure Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DY9Y2EE08ZC59CGBN70ET0.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M8DY947ZYR57M5J637D6KCRN",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Pure Silk",
+          "stitch": "Daraz",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DY9Y2EE08ZC59CGBN70ET0.jpg": {
+              "480": "https://img.shahnisa.com/silk-kurta-dupatta-with-golden-daraz-5fee60d122-480-01M8J3PKYRPAXH1RJBZEWKR9P3.webp",
+              "960": "https://img.shahnisa.com/silk-kurta-dupatta-with-golden-daraz-5fee60d122-960-01M8J3PKYRTFJX98CBWT6ZZT6H.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ivory"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ivory",
+            "sku": "SH-11",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ivory"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 13000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYA2GP2XHEPJVKQB6MPKMW",
+      "original_created_at": "2026-11-27T07:25:24.887Z",
+      "payload": {
+        "title": "Cotton Silk Kurta with Chanderi Dupatta",
+        "handle": "cotton-silk-kurta-with-chanderi-dupatta",
+        "status": "published",
+        "description": "Unstitched chikankari kurta in cotton silk, with a pure chanderi dupatta.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYA12SB9MS7HA1RMH47DJC.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Cotton Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYA12SB9MS7HA1RMH47DJC.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M8DY947ZYR57M5J637D6KCRN",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Cotton Silk",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYA12SB9MS7HA1RMH47DJC.jpg": {
+              "480": "https://img.shahnisa.com/cotton-silk-kurta-with-chanderi-dupatta-bc9f753278-480-01M8J3PQBYRMQW9XM5J283D7GA.webp",
+              "960": "https://img.shahnisa.com/cotton-silk-kurta-with-chanderi-dupatta-bc9f753278-960-01M8J3PQBYMQ57D2DQYFSG3ABE.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Rose Pink"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Rose Pink",
+            "sku": "SH-12",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Rose Pink"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 9500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYA5QQ5KRPZRKXCBWA9FXZ",
+      "original_created_at": "2026-11-27T07:25:28.184Z",
+      "payload": {
+        "title": "Mul Chanderi Jaal Kurta",
+        "handle": "mul-chanderi-jaal-kurta",
+        "status": "published",
+        "description": "Unstitched kurta in mul chanderi with an all-over chikankari jaal.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYA4AKTQHBZPT1S7Q9Y22P.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYA4AKTQHBZPT1S7Q9Y22P.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Jaal",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYA4AKTQHBZPT1S7Q9Y22P.jpg": {
+              "480": "https://img.shahnisa.com/mul-chanderi-jaal-kurta-c5b1a106e9-480-01M8J3PTK3Y86ABDAVK7WAAE6Q.webp",
+              "960": "https://img.shahnisa.com/mul-chanderi-jaal-kurta-c5b1a106e9-960-01M8J3PTK3CYJ76BD6253PE3XR.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White",
+            "sku": "SH-13",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 9000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYA8YZ083PYPXGF8CKN8MS",
+      "original_created_at": "2026-11-27T07:25:31.488Z",
+      "payload": {
+        "title": "Blush Mul Chanderi Suit",
+        "handle": "blush-mul-chanderi-suit",
+        "status": "published",
+        "description": "Unstitched suit in mul chanderi with chikankari and embellishment.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYA7MWDRH24GC883TC8PGK.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYA7MWDRH24GC883TC8PGK.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Embellished",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYA7MWDRH24GC883TC8PGK.jpg": {
+              "480": "https://img.shahnisa.com/blush-mul-chanderi-suit-93588fdefa-480-01M8J3PXK53TPEXQYYV65GE4GF.webp",
+              "960": "https://img.shahnisa.com/blush-mul-chanderi-suit-93588fdefa-960-01M8J3PXK5V6R0CNM6VAF1HHKV.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Blush"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Blush",
+            "sku": "SH-14",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Blush"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 11000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYACP2EGJ79VXZRY63XDME",
+      "original_created_at": "2026-11-27T07:25:35.298Z",
+      "payload": {
+        "title": "Fine Lawn Kurti",
+        "handle": "fine-lawn-kurti",
+        "status": "published",
+        "description": "Unstitched kurti in fine lawn with chikankari. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAB8A4RAEYVTV0KPSA6BE.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Fine Lawn",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAB8A4RAEYVTV0KPSA6BE.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Fine Lawn",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAB8A4RAEYVTV0KPSA6BE.jpg": {
+              "480": "https://img.shahnisa.com/fine-lawn-kurti-2f9e281e91-480-01M8J3Q177TXS8SSZBASWP28J6.webp",
+              "960": "https://img.shahnisa.com/fine-lawn-kurti-2f9e281e91-960-01M8J3Q17C4M4E4MY2QWT237Z9.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White",
+            "sku": "SH-15",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 8000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYAFKGWP8VSCEKCH1C6F3Y",
+      "original_created_at": "2026-11-27T07:25:38.293Z",
+      "payload": {
+        "title": "Mul Chanderi Saree with Blouse",
+        "handle": "mul-chanderi-saree-with-blouse",
+        "status": "published",
+        "description": "Pure mul chanderi saree with chikankari, with blouse fabric.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAE5D4YSDYCHJMPG7Q05M.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAE5D4YSDYCHJMPG7Q05M.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSZR2W151XZCTMT4P5",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAE5D4YSDYCHJMPG7Q05M.jpg": {
+              "480": "https://img.shahnisa.com/mul-chanderi-saree-with-blouse-8be6aed0dd-480-01M8J3Q5M1T1BB9TZJWCJZW768.webp",
+              "960": "https://img.shahnisa.com/mul-chanderi-saree-with-blouse-8be6aed0dd-960-01M8J3Q5M15MWV65A9JNN2JCE5.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White",
+            "sku": "SH-16",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 14500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYAMS8169T87XABM0ZX09R",
+      "original_created_at": "2026-11-27T07:25:43.594Z",
+      "payload": {
+        "title": "Giza Lawn Kurta",
+        "handle": "giza-lawn-kurta",
+        "status": "published",
+        "description": "Unstitched kurta in Giza cotton lawn with fine chikankari.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAHY8HDCZN6WKRTR3DKH5.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Giza Cotton Lawn",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAHY8HDCZN6WKRTR3DKH5.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSE7V0KD5JXJYWESZK",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Giza Cotton Lawn",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAHY8HDCZN6WKRTR3DKH5.jpg": {
+              "480": "https://img.shahnisa.com/giza-lawn-kurta-4b7d7725ac-480-01M8J3Q8QXH6KHX2SDNC4K0JNX.webp",
+              "960": "https://img.shahnisa.com/giza-lawn-kurta-4b7d7725ac-960-01M8J3Q8QXES9MF7E7M6KPDR9T.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Pink"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Pink",
+            "sku": "SH-17",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Pink"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 2500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYAQKH8XNRT28DEZCFAEBY",
+      "original_created_at": "2026-11-27T07:25:46.482Z",
+      "payload": {
+        "title": "Peach Mul Chanderi Suit",
+        "handle": "peach-mul-chanderi-suit",
+        "status": "published",
+        "description": "Unstitched suit in mul chanderi with chikankari.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAP7X41Z90BGFBQS231FX.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAP7X41Z90BGFBQS231FX.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAP7X41Z90BGFBQS231FX.jpg": {
+              "480": "https://img.shahnisa.com/peach-mul-chanderi-suit-cad32d65ca-480-01M8J3QBZ7733W1C7FA8S73SQT.webp",
+              "960": "https://img.shahnisa.com/peach-mul-chanderi-suit-cad32d65ca-960-01M8J3QC22KCVXDWVPCK3A47M4.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Peach"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Peach",
+            "sku": "SH-18",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Peach"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 7500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYATHDGDYWVS3J365S4TDQ",
+      "original_created_at": "2026-11-27T07:25:49.486Z",
+      "payload": {
+        "title": "Tussar Silk Mukaish Dupatta",
+        "handle": "tussar-silk-mukaish-dupatta",
+        "status": "published",
+        "description": "Tussar silk dupatta with chikankari and mukaish.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAS72V70EG20JM8P78N4P.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Tussar Silk",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAS72V70EG20JM8P78N4P.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZSZ8D97FFXJ7GR9FQA",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Tussar Silk",
+          "stitch": "Mukaish",
+          "featured": true,
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAS72V70EG20JM8P78N4P.jpg": {
+              "480": "https://img.shahnisa.com/tussar-silk-mukaish-dupatta-4cb413b7f9-480-01M8J3QGJKJ62CBDYQCR5VTNY2.webp",
+              "960": "https://img.shahnisa.com/tussar-silk-mukaish-dupatta-4cb413b7f9-960-01M8J3QGJMK804T5ZY6SG28X7T.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Crimson Ombre"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Crimson Ombre",
+            "sku": "SH-19",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Crimson Ombre"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYAYTV0KA8FVZ0CHY2T8JZ",
+      "original_created_at": "2026-11-27T07:25:53.884Z",
+      "payload": {
+        "title": "Pashmina Chikankari Shawl",
+        "handle": "pashmina-chikankari-shawl",
+        "status": "published",
+        "description": "Soft pashmina shawl/stole with fine, intricate chikankari.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYAX8KNQRXGNDKDH1FYG8M.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Pashmina",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYAX8KNQRXGNDKDH1FYG8M.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/2-01M8DYAX8MV81YNG550MK8HF5W.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M8DYAW3TTRNZKCRY7708MM42",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Pashmina",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYAX8KNQRXGNDKDH1FYG8M.jpg": {
+              "480": "https://img.shahnisa.com/pashmina-chikankari-shawl-b1cd8a34b9-480-01M8J3QN8YMP7D8ZX88X199X4B.webp",
+              "960": "https://img.shahnisa.com/pashmina-chikankari-shawl-b1cd8a34b9-960-01M8J3QN8ZJVH0SBRJEMG6TBG8.webp"
+            },
+            "https://img.shahnisa.com/2-01M8DYAX8MV81YNG550MK8HF5W.jpg": {
+              "480": "https://img.shahnisa.com/pashmina-chikankari-shawl-fda1e8f986-480-01M8J3QN907KWMXXSDJSAG6TJS.webp",
+              "960": "https://img.shahnisa.com/pashmina-chikankari-shawl-fda1e8f986-960-01M8J3QN90R081MGYTJ5W22VA7.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Ivory"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Ivory",
+            "sku": "SH-20",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Ivory"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 6500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYB1NFZ9T04VBYG6ZSGPQ5",
+      "original_created_at": "2026-11-27T07:25:56.784Z",
+      "payload": {
+        "title": "Rose Mul Chanderi Mukaish Suit",
+        "handle": "rose-mul-chanderi-mukaish-suit",
+        "status": "published",
+        "description": "Unstitched suit in mul chanderi with chikankari and mukaish. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYB06TCDTA8S7RS05YD345.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYB06TCDTA8S7RS05YD345.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Mukaish",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYB06TCDTA8S7RS05YD345.jpg": {
+              "480": "https://img.shahnisa.com/rose-mul-chanderi-mukaish-suit-9a3ba04f04-480-01M8J3QS44F21502X6PN6PGJ6G.webp",
+              "960": "https://img.shahnisa.com/rose-mul-chanderi-mukaish-suit-9a3ba04f04-960-01M8J3QS447ZGHWPXQP6JCKDJ3.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Dusty Rose"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Dusty Rose",
+            "sku": "SH-21",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Dusty Rose"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 8000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYB8ARNHHJRZ09CJKV15X1",
+      "original_created_at": "2026-11-27T07:26:03.682Z",
+      "payload": {
+        "title": "Powder Blue Mul Chanderi Suit",
+        "handle": "powder-blue-mul-chanderi-suit",
+        "status": "published",
+        "description": "Unstitched suit in powder blue pure mul chanderi with chikankari.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYB6PHXVVRK1B7ENYQJ19C.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYB6PHXVVRK1B7ENYQJ19C.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYB6PHXVVRK1B7ENYQJ19C.jpg": {
+              "480": "https://img.shahnisa.com/powder-blue-mul-chanderi-suit-38b0522204-480-01M8J3R0A1Q82KNME9KHXJGQQH.webp",
+              "960": "https://img.shahnisa.com/powder-blue-mul-chanderi-suit-38b0522204-960-01M8J3R0A1DMMJ7AQ6MB5310KT.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Powder Blue"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Powder Blue",
+            "sku": "SH-23",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Powder Blue"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 7500
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYBDCQ8RAFF7AKS4MFDR5Q",
+      "original_created_at": "2026-11-27T07:26:08.792Z",
+      "payload": {
+        "title": "Mul Chanderi Jacquard Suit",
+        "handle": "mul-chanderi-jacquard-suit",
+        "status": "published",
+        "description": "Unstitched suit in mul chanderi jacquard with chikankari, embellished with cutdana, pearl and sequins. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYBA3SQ1HAR21R18BX8SJR.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi Jacquard",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYBA3SQ1HAR21R18BX8SJR.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/2-01M8DYBA8JM23SY6BRT3Q3NZWA.jpg"
+          },
+          {
+            "url": "https://img.shahnisa.com/3-01M8DYBAHST85M7P1G8MNZ6G44.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Mul Chanderi Jacquard",
+          "stitch": "Cutdana, Pearl & Sequins",
+          "featured": true,
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYBA3SQ1HAR21R18BX8SJR.jpg": {
+              "480": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-4264a2d28f-480-01M8J3R54TDK3AAM0GA9R9ZHN6.webp",
+              "960": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-4264a2d28f-960-01M8J3R54TQC8YA1REPRBWZ1P3.webp"
+            },
+            "https://img.shahnisa.com/2-01M8DYBA8JM23SY6BRT3Q3NZWA.jpg": {
+              "480": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-fb1b4a2000-480-01M8J3R5BES3FBJMQMH93V7RHY.webp",
+              "960": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-fb1b4a2000-960-01M8J3R5EJDKD81DJJ1CPHZE5T.webp"
+            },
+            "https://img.shahnisa.com/3-01M8DYBAHST85M7P1G8MNZ6G44.jpg": {
+              "480": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-4432d3bd8a-480-01M8J3R5QYR84H06SE9ZZDF3F2.webp",
+              "960": "https://img.shahnisa.com/mul-chanderi-jacquard-suit-4432d3bd8a-960-01M8J3R5V2M6GETSETMQNGZKWS.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "White"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "White",
+            "sku": "SH-24",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "White"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 8750
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYBGKQ7MCR2MTZQR5HNPWC",
+      "original_created_at": "2026-11-27T07:26:12.088Z",
+      "payload": {
+        "title": "Red Mukaish & Badla Tunic Suit",
+        "handle": "red-mukaish-badla-tunic-suit",
+        "status": "published",
+        "description": "Unstitched tunic suit in mul chanderi with heavy mukaish and badla work.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYBF7WD9WK5F3W7YR87RRR.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Chanderi",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYBF7WD9WK5F3W7YR87RRR.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "collection_id": "pcol_01M8DYJRY5B3EH45VMZEKXT2H7",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Mul Chanderi",
+          "stitch": "Mukaish & Badla",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYBF7WD9WK5F3W7YR87RRR.jpg": {
+              "480": "https://img.shahnisa.com/red-mukaish-badla-tunic-suit-dc9c0e332f-480-01M8J3RATSJT96G31Z1Q4JAMDR.webp",
+              "960": "https://img.shahnisa.com/red-mukaish-badla-tunic-suit-dc9c0e332f-960-01M8J3RATTG1S3Z1RE583X6BDV.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Red"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Red",
+            "sku": "SH-25",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Red"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 4800
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "live",
+      "original_id": "prod_01M8DYBM142WP7819GMZZHDM2Y",
+      "original_created_at": "2026-11-27T07:26:15.590Z",
+      "payload": {
+        "title": "Lilac Mul Mul Bell-Sleeve Suit",
+        "handle": "lilac-mul-mul-bell-sleeve-suit",
+        "status": "published",
+        "description": "Unstitched suit in soft mul mul cotton with intricate chikankari and lace, cut in a Pakistani style with bell sleeves.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYBJHQHXP3THJ9NN1S1N73.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Mul Mul Cotton",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYBJHQHXP3THJ9NN1S1N73.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean recommended. If washing, hand wash gently in cold water and dry flat in shade.",
+          "fabric": "Mul Mul Cotton",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYBJHQHXP3THJ9NN1S1N73.jpg": {
+              "480": "https://img.shahnisa.com/lilac-mul-mul-bell-sleeve-suit-8f79534ffc-480-01M8J3RE8GYARCC31CHKZK1QQR.webp",
+              "960": "https://img.shahnisa.com/lilac-mul-mul-bell-sleeve-suit-8f79534ffc-960-01M8J3RE8H8494Q4VK74P7VTM2.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Lilac"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Lilac",
+            "sku": "SH-26",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Lilac"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 4950
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "backup_state": "deleted",
+      "original_id": "prod_01M8DYB4ZPSD959KB7MQ0WKXCH",
+      "original_created_at": "2026-11-27T07:26:00.183Z",
+      "deleted_on": "2026-12-06",
+      "payload": {
+        "title": "Silver Tissue Suit",
+        "handle": "silver-tissue-suit",
+        "status": "published",
+        "description": "Unstitched suit in pure silver tissue with chikankari. Dyeable.",
+        "thumbnail": "https://img.shahnisa.com/1-01M8DYB3GWQZPZRM2FVVBGWDC6.jpg",
+        "is_giftcard": false,
+        "discountable": true,
+        "material": "Silver Tissue",
+        "images": [
+          {
+            "url": "https://img.shahnisa.com/1-01M8DYB3GWQZPZRM2FVVBGWDC6.jpg"
+          }
+        ],
+        "type_id": "ptyp_01M0RC50ZS8E3RAN4F12FK946C",
+        "sales_channels": [
+          {
+            "id": "sc_01M0RC4EBD6KJ864G5DX5MKRRJ"
+          }
+        ],
+        "shipping_profile_id": "sp_01M0RC4BXNBC5ZBXA7HAFD9YDF",
+        "metadata": {
+          "care": "Dry clean only.",
+          "fabric": "Silver Tissue",
+          "stitch": "Chikankari",
+          "imageSizes": {
+            "https://img.shahnisa.com/1-01M8DYB3GWQZPZRM2FVVBGWDC6.jpg": {
+              "480": "https://img.shahnisa.com/silver-tissue-suit-711fed8d9f-480-01M8J3QWQT76CKYSZ4GFEM68D7.webp",
+              "960": "https://img.shahnisa.com/silver-tissue-suit-711fed8d9f-960-01M8J3QWQT9EGZS5BXFTPG8135.webp"
+            }
+          },
+          "artisanNote": "Hand-embroidered by chikankari artisans in Lucknow."
+        },
+        "options": [
+          {
+            "title": "Colour",
+            "values": [
+              "Silver"
+            ]
+          }
+        ],
+        "variants": [
+          {
+            "title": "Silver",
+            "sku": "SH-22",
+            "manage_inventory": false,
+            "allow_backorder": false,
+            "options": {
+              "Colour": "Silver"
+            },
+            "prices": [
+              {
+                "currency_code": "inr",
+                "amount": 12000
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
