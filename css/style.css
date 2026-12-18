@@ -819,7 +819,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .pdp-mobile-title { display: none; }
 @media (max-width: 900px) {
   .pdp { grid-template-columns: 1fr; gap: 2rem; }
-  .pdp-mobile-title { display: block; flex: 1; min-width: 0; margin: 0; font-family: var(--display); font-size: var(--fs-3); line-height: 1.15; color: var(--ink); text-wrap: wrap; }
+  .pdp-mobile-title { display: block; flex: 1; min-width: 0; margin: 0; font-family: var(--display); font-size: var(--fs-4); line-height: 1.1; color: var(--ink); text-wrap: wrap; }
   /* the heading in the details column stays for screen readers only */
   .pdp-info h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; margin: 0; }
 }
