@@ -65,6 +65,13 @@ function renderPDP(p) {
 
   const tag = p.isNew ? '<span class="product-tag new">New</span>' : '';
 
+  // Phones: the name sits beside the back button, above the photo (CSS shows it under 900px)
+  const crumb = document.getElementById('breadcrumb');
+  if (crumb) {
+    crumb.querySelector('.pdp-mobile-title')?.remove();
+    crumb.insertAdjacentHTML('beforeend', `<p class="pdp-mobile-title" aria-hidden="true">${p.name}</p>`);
+  }
+
   document.getElementById('pdpRoot').innerHTML = `
     <div class="pdp">
       <div class="pdp-gallery">
