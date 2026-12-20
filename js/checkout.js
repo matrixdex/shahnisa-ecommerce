@@ -263,17 +263,8 @@ async function handleSubmit(e) {
     const order = await Api.placeOrder(orderPayload);
     Cart.clear();
     btn.textContent = 'Order placed';
-    if (Api.getSession()) {
-      // Save this address to the account for next time (never holds up the shopper for long)
-      const a = orderPayload.shippingAddress;
-      const parts = a.fullName.split(/\s+/);
-      const saving = Api.saveAddressToAccount({
-        first_name: parts[0] || a.fullName, last_name: parts.slice(1).join(' '),
-        address_1: a.address1, address_2: a.address2, city: a.city, province: a.state,
-        postal_code: a.pincode, country_code: 'in', phone: orderPayload.contact.phone,
-      }).catch(err => console.error('Could not save the address', err));
-      await Promise.race([saving, new Promise(r => setTimeout(r, 1500))]);
-    }
+    // A signed-in customer's address and phone are saved to their account by
+    // the backend when the order is placed (order-placed-save-address subscriber)
     location.href = `order-confirmation.html?order=${order.orderId}`;
   } catch (err) {
     console.error('Could not place order', err);

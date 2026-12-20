@@ -576,20 +576,6 @@
       }
     },
 
-    /** Saves a checkout address to the signed-in customer's account, unless it is already saved. */
-    async saveAddressToAccount(addr) {
-      const customer = await Api.getAccountDetails();
-      if (!customer) return;
-      const same = (customer.addresses || []).some(a =>
-        (a.address_1 || '').trim().toLowerCase() === (addr.address_1 || '').trim().toLowerCase() &&
-        (a.postal_code || '') === (addr.postal_code || ''));
-      if (same) return;
-      await medusaFetch('/store/customers/me/addresses', { method: 'POST', body: JSON.stringify(addr) });
-      if (!customer.phone && addr.phone) {
-        await medusaFetch('/store/customers/me', { method: 'POST', body: JSON.stringify({ phone: addr.phone }) }).catch(() => {});
-      }
-    },
-
     getSession() { return _session; },
 
     logout() {
