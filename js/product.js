@@ -143,7 +143,7 @@ function renderPDP(p) {
           </div>` : ''}
           <div class="accordion-item" data-acc>
             <button class="accordion-trigger" data-acc-trigger>Shipping &amp; Returns<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
-            <div class="accordion-panel" data-acc-panel><div class="accordion-panel-inner">Dispatched within 2–4 business days. Unworn pieces with tags attached can be returned within 7 days of delivery for a full refund.</div></div>
+            <div class="accordion-panel" data-acc-panel><div class="accordion-panel-inner">Ready pieces are sent within 2–4 days; pieces in the atelier take significantly longer. Unworn pieces with tags attached can be returned within 7 days of delivery for a full refund. <a href="shipping.html">Shipping &amp; Returns</a></div></div>
           </div>
         </div>
 

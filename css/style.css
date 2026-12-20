@@ -830,6 +830,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .accordion-item.open .accordion-trigger svg { transform: rotate(180deg); }
 .accordion-panel { max-height: 0; overflow: hidden; transition: max-height var(--ease); }
 .accordion-panel-inner { padding-bottom: 1.3rem; font-size: var(--fs-1); color: var(--ink-muted); line-height: 1.75; }
+.accordion-panel-inner a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Back button row on the product page; on phones the product name joins it */
 #breadcrumb { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
