@@ -85,7 +85,7 @@ async function renderAuthGate(errorMessage, notice) {
 
   const submitLabel = { login: 'Sign in', signup: 'Create account', forgot: 'Send reset link', reset: 'Save new password' }[mode];
   const switchRow = {
-    login: 'New to Shahnisa? <button type="button" data-mode="signup">Create an account</button>',
+    login: 'New to Shahnisa? <button type="button" data-mode="signup">Create account</button>',
     signup: 'Already have an account? <button type="button" data-mode="login">Sign in</button>',
     forgot: 'Remembered it? <button type="button" data-mode="login">Back to sign in</button>',
     reset: '<button type="button" data-mode="login">Back to sign in</button>',
