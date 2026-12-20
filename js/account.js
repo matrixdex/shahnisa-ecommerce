@@ -225,7 +225,7 @@ async function renderAuthGate(errorMessage, notice) {
 }
 
 async function renderDashboard() {
-  setTitle('Your account');
+  setTitle('Account');
   const session = Api.getSession();
   const root = document.getElementById('accountRoot');
   const [orders, details] = await Promise.all([
@@ -259,12 +259,12 @@ async function renderDashboard() {
             <span class="order-status">${escapeHtml(o.status)}</span>
           </div>`).join('') : `
           <div class="account-empty">
-            <p>No orders yet. Once you place one, it will show here.</p>
-            <a href="shop.html" class="btn btn-primary">Shop All</a>
+            <p>No orders yet</p>
+            <a href="shop.html" class="btn btn-fill">Shop Now</a>
           </div>`}
       </section>
       <aside class="account-card account-details" aria-labelledby="detailsHeading">
-        <h2 id="detailsHeading">Details</h2>
+        <h2 id="detailsHeading">Profile</h2>
         <dl>
           ${name ? `<div><dt>Name</dt><dd>${escapeHtml(name)}</dd></div>` : ''}
           <div><dt>Email</dt><dd>${escapeHtml(session.email)}</dd></div>
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Coming back from Google (?code=…&state=…, or ?error=… if cancelled)
   if (params.has('state') && (params.has('code') || params.has('error'))) {
-    showPageLoader('your account');
+    showPageLoader('account');
     await Api.ready();
     try {
       await Api.completeGoogleSignIn(location.search);

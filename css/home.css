@@ -19,7 +19,7 @@ body.home { background: var(--night); color: var(--bone-2); }
 
 /* Stitch animations (lifted from the original home page) — colours come from
    --gold / --gold-deep / --dot so each ground can set its own. */
-.home main { --gold: var(--gold-soft); --gold-deep: #a9803f; --dot: var(--bone); }
+.home main { --gold: var(--gold-soft); --gold-deep: var(--gold); --dot: var(--bone); }
 .stitch-path { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw-stitch 2.6s cubic-bezier(0.65,0,0.35,1) 0.3s forwards; }
 .stitch-dot { fill: var(--dot); opacity: 0; animation: dot-in 0.5s ease forwards; }
 @keyframes draw-stitch { to { stroke-dashoffset: 0; } }
@@ -46,7 +46,7 @@ body.home { background: var(--night); color: var(--bone-2); }
 /* ── The thread: sews itself down the page as you scroll (desktop) ── */
 .thread { display: none; position: fixed; left: clamp(0.7rem, 2vw, 1.6rem); top: 0; bottom: 0; width: 14px; z-index: 40; pointer-events: none; }
 .thread i { position: absolute; left: 6px; top: 0; width: 0; height: var(--p, 0%); border-left: 1.5px dashed var(--gold-soft); opacity: 0.85; }
-.thread b { position: absolute; left: 0; top: var(--p, 0%); width: 14px; height: 34px; margin-top: -6px; transform: rotate(12deg); }
+.thread b { color: var(--gold-soft); position: absolute; left: 0; top: var(--p, 0%); width: 14px; height: 34px; margin-top: -6px; transform: rotate(12deg); }
 .thread b svg { width: 100%; height: 100%; overflow: visible; }
 @media (min-width: 1100px) { .thread { display: block; } }
 
@@ -64,27 +64,27 @@ body.home { background: var(--night); color: var(--bone-2); }
 .h-hero .weave {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    repeating-linear-gradient(0deg, rgba(239,234,224,0.025) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(239,234,224,0.025) 0 1px, transparent 1px 4px);
+    repeating-linear-gradient(0deg, rgb(var(--bone-rgb) / 0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgb(var(--bone-rgb) / 0.025) 0 1px, transparent 1px 4px);
 }
 .h-hero .lattice, .h-hero .glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
 .h-hero.lit .lattice, .h-hero.lit .glow { opacity: 1; }
 .h-hero .lattice {
   background:
-    repeating-linear-gradient(45deg, transparent 0 31px, rgba(196,151,90,0.55) 31px 32px),
-    repeating-linear-gradient(-45deg, transparent 0 31px, rgba(196,151,90,0.55) 31px 32px);
+    repeating-linear-gradient(45deg, transparent 0 31px, rgb(var(--gold-soft-rgb) / 0.5) 31px 32px),
+    repeating-linear-gradient(-45deg, transparent 0 31px, rgb(var(--gold-soft-rgb) / 0.5) 31px 32px);
 }
 .h-hero .spot {
   position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none;
   width: 560px; height: 560px; will-change: transform;
   transform: translate3d(calc(50vw - 280px), 12vh, 0);
-  background: radial-gradient(circle closest-side, rgba(18,24,19,0) 0, rgba(18,24,19,0.4) 45%, #121813 100%);
-  box-shadow: 0 0 0 150vmax #121813; /* everything outside the hole is night too */
+  background: radial-gradient(circle closest-side, rgb(var(--night-rgb) / 0) 0, rgb(var(--night-rgb) / 0.4) 45%, var(--night) 100%);
+  box-shadow: 0 0 0 150vmax var(--night); /* everything outside the hole is night too */
 }
 .h-hero .glow {
   inset: auto; left: 0; top: 0; width: 720px; height: 720px; will-change: transform;
   transform: translate3d(calc(50vw - 360px), 0, 0);
-  background: radial-gradient(circle closest-side, rgba(239,234,224,0.09), transparent 70%);
+  background: radial-gradient(circle closest-side, rgb(var(--bone-rgb) / 0.09), transparent 70%);
 }
 .h-hero .motif { width: clamp(96px, 9vw, 120px); height: clamp(125px, 11.7vw, 156px); margin: 0 auto; }
 /* "Chikankari Atelier" sits with equal visible gaps to the motif above and the title below */
@@ -135,7 +135,7 @@ body.home { background: var(--night); color: var(--bone-2); }
 
 /* ── Lineage: 32 Stitches, One Tradition ── */
 .tl { position: relative; margin-top: 3.5rem; display: grid; gap: 3.2rem; }
-.tl::before { content: ''; position: absolute; left: 7.5rem; top: 0.5rem; bottom: 0.5rem; border-left: 1px dashed rgba(196,151,90,0.5); }
+.tl::before { content: ''; position: absolute; left: 7.5rem; top: 0.5rem; bottom: 0.5rem; border-left: 1px dashed rgb(var(--gold-soft-rgb) / 0.5); }
 .ev { display: grid; grid-template-columns: 7.5rem 1fr; gap: 3rem; align-items: start; position: relative; }
 .ev::after { content: ''; position: absolute; left: 7.5rem; top: 0.55rem; width: 11px; height: 11px; margin-left: -5.5px; background: var(--gold-soft); transform: rotate(45deg); box-shadow: 0 0 0 5px var(--night); }
 .ev .when { font-family: var(--display); font-size: var(--fs-3); color: var(--gold-soft); text-align: right; padding-right: 2rem; line-height: 1.2; }
@@ -145,7 +145,7 @@ body.home { background: var(--night); color: var(--bone-2); }
 /* ── New arrivals (the light section — products are real, from the catalog) ── */
 .arrivals-bg { background: var(--bone); color: var(--ink); }
 .home main .arrivals-bg h2, .home main .arrivals-bg h3 { color: var(--ink); }
-.arrivals-bg .price .compare { color: #5a6158; }
+.arrivals-bg .price .compare { color: var(--ink-muted); }
 .sec-title, .arrivals-head { text-align: center; }
 /* The title sits exactly midway between the top of the section (where the section above ends) and the
    top of the product cards: the gap to the first card is fixed (--span), so the title's ink is placed so
@@ -174,16 +174,16 @@ body.home { background: var(--night); color: var(--bone-2); }
   -webkit-text-stroke: 0.5px currentColor; }
 .voice cite { font-style: normal; margin-top: 1.6rem; font-family: var(--geist); font-size: var(--fs-1); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-soft); }
 .dots { display: flex; justify-content: center; gap: 0.4rem; margin-top: 1rem; }
-.dots button { width: 44px; height: 28px; padding: 13px 7px; background: rgba(196,151,90,0.35); background-clip: content-box; transition: background 0.4s; }
+.dots button { width: 44px; height: 28px; padding: 13px 7px; background: rgb(var(--gold-soft-rgb) / 0.3); background-clip: content-box; transition: background 0.4s; }
 .dots button.on { background: var(--gold-soft); background-clip: content-box; }
 
 /* ── Newsletter ── */
-.nl { text-align: center; border-top: 1px solid rgba(196,151,90,0.25); }
+.nl { text-align: center; border-top: 1px solid rgb(var(--gold-soft-rgb) / 0.3); }
 .nl h2 { margin: 0 0 0.8rem; }
 .nl form { display: flex; max-width: 520px; margin: 2.2rem auto 0; border: 1px solid var(--gold-soft); }
 .nl input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bone); padding: 1rem 1.2rem; font: inherit; outline: 0; }
-.nl input::placeholder { color: #98a091; }
-.nl form:focus-within { box-shadow: 0 0 0 3px rgba(196,151,90,0.25); }
+.nl input::placeholder { color: var(--bone-muted); }
+.nl form:focus-within { box-shadow: 0 0 0 3px rgb(var(--gold-soft-rgb) / 0.3); }
 .nl button { background: var(--night); color: var(--gold-soft); --btn-fill: var(--gold-soft); border: 1px solid var(--gold-soft); margin: -1px; padding: 0 2rem; font: 500 1rem var(--sans); letter-spacing: 0.24em; text-transform: uppercase; transition: background 0.3s, color 0.3s; }
 .nl button:hover, .nl button:active { color: var(--night); }
 .nl small { display: block; margin-top: 1.2rem; color: var(--bone-2); font-size: var(--fs-1); }

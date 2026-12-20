@@ -641,7 +641,7 @@
           contact: orderPayload.contact.phone,
           name: orderPayload.shippingAddress.fullName,
         },
-        theme: { color: '#1e241f' },
+        theme: { color: getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1e241f' },
         handler: async function (response) {
           try {
             await medusaFetch('/store/razorpay/verify', {
@@ -679,7 +679,7 @@
     if (f.includes('delivered')) return 'Delivered';
     if (f.includes('shipped')) return 'Shipped';
     if (f === 'fulfilled') return 'Ready to ship';
-    return 'Being prepared';
+    return 'Getting ready';
   }
 
   function authError(code, message) {

@@ -16,7 +16,7 @@ async function renderNewArrivals() {
     products = await Api.getNewArrivals(10);
   } catch (err) {
     console.error('Could not load new arrivals', err);
-    track.innerHTML = `<p style="color:var(--rose-deep);">Couldn't load products. If you opened this page directly as a file, run a local server instead. See README.md.</p>`;
+    track.innerHTML = `<p style="color:var(--rose);">Couldn't load products. If you opened this page directly as a file, run a local server instead. See README.md.</p>`;
     return;
   }
 
