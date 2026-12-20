@@ -105,7 +105,9 @@
       err.status = res.status;
       throw err;
     }
-    return res.json();
+    // Some auth routes answer with plain text (e.g. "Created"), not JSON
+    const text = await res.text();
+    try { return text ? JSON.parse(text) : {}; } catch (e) { return {}; }
   }
 
   function notify(message) {
@@ -433,13 +435,14 @@
 
     /** Real order history from Medusa, for the account page. */
     async getOrderHistory() {
-      const data = await medusaFetch('/store/orders?fields=id,display_id,created_at,total,items.id');
+      const data = await medusaFetch('/store/orders?fields=id,display_id,created_at,total,status,fulfillment_status,items.id');
       return data.orders
         .map(o => ({
           orderId: 'SH' + String(o.display_id).padStart(6, '0'),
           placedAt: o.created_at,
           items: o.items || [],
           totals: { total: o.total },
+          status: orderStatusLabel(o),
         }))
         .sort((a, b) => new Date(b.placedAt) - new Date(a.placedAt));
     },
@@ -455,6 +458,9 @@
       } catch (err) {
         if (err.status === 401) throw authError('wrong-password', 'That email and password do not match. Please try again.');
         throw err;
+      }
+      if (!decodeJwt(data.token).actor_id) {
+        throw authError('google-account', 'This email uses Continue with Google. Sign in with Google.');
       }
       await signedIn(data.token);
       return _session;
@@ -472,17 +478,47 @@
         throw err;
       }
       const nameParts = (name || '').trim().split(/\s+/);
-      await medusaFetch('/store/customers', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + regData.token },
-        body: JSON.stringify({
-          email,
-          first_name: nameParts[0] || name || '',
-          last_name: nameParts.slice(1).join(' ') || '',
-        }),
-      });
+      try {
+        await medusaFetch('/store/customers', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + regData.token },
+          body: JSON.stringify({
+            email,
+            first_name: nameParts[0] || name || '',
+            last_name: nameParts.slice(1).join(' ') || '',
+          }),
+        });
+      } catch (err) {
+        if (/already has an account/i.test(err.message || '')) {
+          throw authError('google-account', 'An account with this email exists. Continue with Google.');
+        }
+        throw err;
+      }
       // The registration token isn't tied to the customer yet — log in
       // for real (we still have the plaintext password here) to get one.
+      return Api.login(email, password);
+    },
+
+    /** Emails a reset link if an email-and-password account uses this email. */
+    async requestPasswordReset(email) {
+      await medusaFetch('/auth/customer/emailpass/reset-password', {
+        method: 'POST',
+        body: JSON.stringify({ identifier: email }),
+      });
+    },
+
+    /** Sets a new password with the token from the reset email, then signs in. */
+    async resetPassword(token, email, password) {
+      try {
+        await medusaFetch('/auth/customer/emailpass/update', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ password }),
+        });
+      } catch (err) {
+        if (err.status === 401) throw authError('reset-expired', 'This link has expired or was already used. Ask for a new one.');
+        throw err;
+      }
       return Api.login(email, password);
     },
 
@@ -637,6 +673,15 @@
 
   const AUTH_RETURN_KEY = 'shahnisa_auth_return';
 
+  function orderStatusLabel(o) {
+    if (o.status === 'canceled') return 'Cancelled';
+    const f = o.fulfillment_status || '';
+    if (f.includes('delivered')) return 'Delivered';
+    if (f.includes('shipped')) return 'Shipped';
+    if (f === 'fulfilled') return 'Ready to ship';
+    return 'Being prepared';
+  }
+
   function authError(code, message) {
     const err = new Error(message);
     err.code = code;
@@ -666,11 +711,22 @@
     linkCartToCustomer().catch(err => console.error('Could not link the cart to the account', err));
   }
 
-  /** A first Google sign-in has no customer yet: create or link one, then get a full token. */
+  /** After Google: the backend creates the account on a first sign-in, or
+      refuses when an email-and-password account already uses the email. */
   async function finishGoogleToken(token) {
-    let finalToken = token;
-    if (!decodeJwt(token).actor_id) {
+    const claims = decodeJwt(token);
+    try {
       await medusaFetch('/store/google-customer', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+    } catch (err) {
+      if (err.status === 409) {
+        const e = authError('account-exists', 'Account exists. Login with email/password.');
+        e.email = (claims.user_metadata && claims.user_metadata.email) || '';
+        throw e;
+      }
+      throw err;
+    }
+    let finalToken = token;
+    if (!claims.actor_id) {
       const refreshed = await medusaFetch('/auth/token/refresh', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
       finalToken = refreshed.token;
     }

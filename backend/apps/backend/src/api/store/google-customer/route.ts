@@ -3,19 +3,22 @@ import { completeGoogleSignInWorkflow } from "../../../workflows/google-sign-in"
 
 /**
  * POST /store/google-customer
- * Called by the storefront right after its first "Continue with Google"
- * sign-in, with the token from /auth/customer/google/callback. Links the
- * sign-in to an existing account with the same email, or creates one. The
- * storefront then refreshes its token (/auth/token/refresh).
+ * Called by the storefront after every "Continue with Google" sign-in, with
+ * the token from /auth/customer/google/callback. Creates the customer on a
+ * first sign-in. Answers 409 when an email-and-password account already uses
+ * the email: the storefront then drops the Google token and asks the shopper
+ * to sign in with their email and password.
  */
 export const POST = async (req: AuthenticatedMedusaRequest, res: MedusaResponse) => {
-  const { actor_id, auth_identity_id } = req.auth_context
-  if (actor_id) {
-    res.json({ customer_id: actor_id, linked: false, created: false })
+  const { result } = await completeGoogleSignInWorkflow(req.scope).run({
+    input: { authIdentityId: req.auth_context.auth_identity_id },
+  })
+  if (result.blocked) {
+    res.status(409).json({
+      type: "account_exists",
+      message: "Account exists. Login with email/password.",
+    })
     return
   }
-  const { result } = await completeGoogleSignInWorkflow(req.scope).run({
-    input: { authIdentityId: auth_identity_id },
-  })
   res.json(result)
 }

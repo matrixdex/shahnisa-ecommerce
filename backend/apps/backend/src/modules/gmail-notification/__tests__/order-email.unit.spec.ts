@@ -86,3 +86,17 @@ describe("order confirmation email", () => {
     expect(escapeHtml(`<a href="x">'&'</a>`)).toBe("&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;")
   })
 })
+
+describe("order email wording", () => {
+  it("leads with Order confirmed and the atelier timing, with only the website below", () => {
+    const email = renderOrderPlacedEmail(
+      buildOrderEmailData(order, { siteUrl: "https://www.shahnisa.com", supportEmail: "help@shahnisa.com" })
+    )
+    expect(email.html).toContain("Order confirmed")
+    expect(email.html).not.toContain("Thank you")
+    expect(email.html).toContain("within 2-4 days for ready pieces and significantly longer for pieces in the atelier")
+    expect(email.html).toContain("We will be in touch over email and phone (if provided) with further details.")
+    expect(email.html).not.toContain("hand-embroidered chikankari from Lucknow")
+    expect(email.text.startsWith("Order confirmed: SH000042")).toBe(true)
+  })
+})

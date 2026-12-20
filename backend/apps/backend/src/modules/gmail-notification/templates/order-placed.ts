@@ -1,5 +1,13 @@
-/* The "order placed" email: HTML (inline styles, table layout, which is what
-   email clients render reliably) plus a plain-text version. */
+/* The "order placed" email: HTML (see ./layout) plus a plain-text version. */
+
+import { button, C, emailLayout, escapeHtml, paragraph, SANS, SERIF } from "./layout"
+
+export { escapeHtml }
+
+const INTRO = [
+  "We received your order. Our artisans embroider each piece by hand so orders are shipped when ready, within 2-4 days for ready pieces and significantly longer for pieces in the atelier.",
+  "We will be in touch over email and phone (if provided) with further details.",
+]
 
 export type OrderEmailItem = {
   title: string
@@ -32,28 +40,6 @@ export type OrderEmailData = {
   supportEmail: string
 }
 
-const C = {
-  night: "#121813",
-  ground: "#f4efe5",
-  card: "#fffdf9",
-  ink: "#1e241f",
-  soft: "#4a524b",
-  muted: "#7a8079",
-  gold: "#a9803f",
-  line: "#e4dfd2",
-}
-const SERIF = "Georgia, 'Times New Roman', serif"
-const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
-
-export function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;")
-}
-
 export function formatMoney(amount: number, currencyCode: string): string {
   const code = (currencyCode || "inr").toUpperCase()
   try {
@@ -75,7 +61,6 @@ function formatDate(iso: string): string {
 
 export function renderOrderPlacedEmail(data: OrderEmailData) {
   const m = (n: number) => formatMoney(n, data.currencyCode)
-  const firstName = (data.customerName || "").trim().split(/\s+/)[0]
   const subject = `Your Shahnisa order ${data.orderNumber} is confirmed`
 
   const itemRows = data.items
@@ -115,32 +100,14 @@ export function renderOrderPlacedEmail(data: OrderEmailData) {
         .join("<br>")
     : ""
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(subject)}</title>
-</head>
-<body style="margin:0;padding:0;background:${C.ground};">
-<div style="display:none;max-height:0;overflow:hidden;">Thank you for your order. We will send it within 2 to 4 business days.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.ground};">
-  <tr>
-    <td align="center" style="padding:24px 12px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
-        <tr>
-          <td align="center" style="background:${C.night};padding:28px 24px;border-radius:8px 8px 0 0;">
-            <a href="${escapeHtml(data.siteUrl)}" style="font-family:${SERIF};font-size:30px;letter-spacing:2px;color:#efeae0;text-decoration:none;">Shahnisa</a>
-          </td>
-        </tr>
-        <tr>
-          <td style="background:${C.card};padding:32px 28px;border-radius:0 0 8px 8px;">
-            <p style="margin:0 0 6px;font-family:${SANS};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${C.gold};">Order confirmed</p>
-            <h1 style="margin:0 0 16px;font-family:${SERIF};font-weight:normal;font-size:28px;line-height:1.2;color:${C.ink};">Thank you${firstName ? `, ${escapeHtml(firstName)}` : ""}</h1>
-            <p style="margin:0 0 24px;font-family:${SANS};font-size:15px;line-height:1.6;color:${C.soft};">
-              We received your order and your payment. Our artisans embroider each piece by hand. We usually send orders within 2 to 4 business days, and we will tell you when your order is on its way.
-            </p>
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;">
+  const html = emailLayout({
+    title: subject,
+    preheader: `We received your order ${data.orderNumber}.`,
+    heading: "Order confirmed",
+    siteUrl: data.siteUrl,
+    bodyHtml: `
+            ${INTRO.map(paragraph).join("\n            ")}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 8px;">
               <tr>
                 <td style="font-family:${SANS};font-size:14px;color:${C.muted};">Order <strong style="color:${C.ink};">${escapeHtml(data.orderNumber)}</strong></td>
                 <td align="right" style="font-family:${SANS};font-size:14px;color:${C.muted};">${escapeHtml(formatDate(data.placedAt))}</td>
@@ -163,36 +130,16 @@ export function renderOrderPlacedEmail(data: OrderEmailData) {
             <p style="margin:0;font-family:${SANS};font-size:14px;line-height:1.7;color:${C.soft};">${addressHtml}</p>`
                 : ""
             }
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;">
-              <tr>
-                <td style="background:${C.gold};border-radius:4px;">
-                  <a href="${escapeHtml(data.siteUrl)}/account.html" style="display:inline-block;padding:12px 22px;font-family:${SANS};font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:${C.night};text-decoration:none;font-weight:bold;">View your orders</a>
-                </td>
-              </tr>
-            </table>
+            ${button("View your orders", `${data.siteUrl}/account.html`)}
             <p style="margin:28px 0 0;font-family:${SANS};font-size:13px;line-height:1.6;color:${C.muted};">
               Questions about your order? Email us at <a href="mailto:${escapeHtml(data.supportEmail)}" style="color:${C.gold};">${escapeHtml(data.supportEmail)}</a>.
-            </p>
-          </td>
-        </tr>
-        <tr>
-          <td align="center" style="padding:18px 12px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">
-            Shahnisa, hand-embroidered chikankari from Lucknow.<br>
-            <a href="${escapeHtml(data.siteUrl)}" style="color:${C.muted};">${escapeHtml(data.siteUrl.replace(/^https?:\/\//, ""))}</a>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
-</body>
-</html>`
+            </p>`,
+  })
 
   const text = [
-    `Thank you${firstName ? `, ${firstName}` : ""}. Your Shahnisa order ${data.orderNumber} is confirmed.`,
+    `Order confirmed: ${data.orderNumber}`,
     "",
-    "We received your order and your payment. We usually send orders within 2 to 4 business days.",
-    "",
+    ...INTRO.flatMap((line) => [line, ""]),
     ...data.items.map(
       (i) => `- ${i.title}${i.variant ? ` (${i.variant})` : ""} x ${i.quantity}: ${m(i.total)}`
     ),

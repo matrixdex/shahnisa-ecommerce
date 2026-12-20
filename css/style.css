@@ -881,10 +881,35 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .order-status { font-size: var(--fs-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: var(--ivory-deep); padding: 0.35rem 0.7rem; border-radius: 100px; color: var(--gold-deep); }
 @media (max-width: 800px) { .account-layout { grid-template-columns: 1fr; } .account-nav { flex-direction: row; flex-wrap: wrap; } }
 
+/* Page title beside the back button (account, checkout), like the shop's .shop-head */
+.page-head-row { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; column-gap: 1rem; margin-bottom: 2.5rem; }
+.page-head-row .back-arrow { margin-bottom: 0; }
+.page-title { margin: 0; font-size: var(--fs-4); text-align: center; -webkit-text-stroke: 0.6px currentColor; paint-order: stroke fill; }
+.dark-ground .page-title { color: var(--bone); }
+
+/* Account dashboard */
+.account-dash { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 2rem; align-items: start; }
+.account-card { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); padding: 1.75rem; }
+.account-card > h2 { font-size: var(--fs-3); margin-bottom: 1.25rem; }
+.order-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "main price" "main status"; align-items: center; gap: 0.35rem 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line-soft); }
+.order-card:first-of-type { border-top: 0; padding-top: 0; }
+.order-card-main { grid-area: main; }
+.order-card .order-no { font-family: var(--geist); font-weight: 600; font-size: var(--fs-1); color: var(--ink); letter-spacing: 0.04em; }
+.order-card .order-meta { font-size: var(--fs-1); color: var(--ink-muted); margin-top: 0.2rem; }
+.order-card .price { grid-area: price; justify-self: end; font-size: var(--fs-1); color: var(--ink); }
+.order-card .order-status { grid-area: status; justify-self: end; }
+.account-empty p { color: var(--ink-muted); font-size: var(--fs-1); margin-bottom: 1.25rem; }
+.account-details dl { display: grid; gap: 1rem; margin: 0 0 1.5rem; }
+.account-details dt { font-family: var(--geist); font-size: var(--fs-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.account-details dd { margin: 0.2rem 0 0; font-size: var(--fs-1); color: var(--ink); line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 860px) { .account-dash { grid-template-columns: 1fr; } }
+
 /* Sign in / create account (account.js) and the checkout account bar */
 .auth-wrap { max-width: 440px; margin: 0 auto; }
-.auth-title { font-size: var(--fs-4); text-align: center; margin-bottom: 0.6rem; }
-.auth-sub { text-align: center; color: var(--ink-muted); font-size: var(--fs-1); margin-bottom: 2rem; }
+.auth-note { color: var(--ink-soft); font-size: var(--fs-1); line-height: 1.6; margin-bottom: 1.25rem; }
+.field-link-row { display: flex; justify-content: flex-end; margin: -0.5rem 0 1rem; }
+.link-btn { background: none; border: 0; padding: 0.25rem 0; font: inherit; font-size: var(--fs-1); color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dark-ground .link-btn { color: var(--gold-soft); }
 .google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 52px; padding: 0.8rem 1.25rem; background: #fff; color: #1f1f1f; border: 1px solid #c8c8c8; border-radius: var(--radius-sm); font-family: var(--sans); font-size: var(--fs-1); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
 .google-btn:hover { background: #f7f7f7; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
 .google-btn:active { background: #efefef; }
@@ -901,8 +926,7 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .auth-error { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: rgba(166,82,75,0.1); color: var(--rose-deep); font-size: var(--fs-1); line-height: 1.5; }
 .auth-switch { margin-top: 1.5rem; text-align: center; font-size: var(--fs-1); color: var(--ink-muted); }
 .auth-switch button { background: none; border: 0; padding: 0.25rem; font: inherit; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.dark-ground .auth-title { color: var(--bone); }
-.dark-ground .auth-sub, .dark-ground .auth-switch, .dark-ground .auth-divider, .dark-ground .field-hint { color: #a7ad9f; }
+.dark-ground .auth-switch, .dark-ground .auth-divider, .dark-ground .field-hint { color: #a7ad9f; }
 .dark-ground .auth-divider::before, .dark-ground .auth-divider::after { background: rgba(196,151,90,0.3); }
 .dark-ground .auth-switch button { color: var(--gold-soft); }
 .dark-ground .password-toggle { color: #a7ad9f; }

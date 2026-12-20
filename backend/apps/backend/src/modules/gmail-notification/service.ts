@@ -8,6 +8,7 @@ import nodemailer, { type Transporter } from "nodemailer"
 import MailComposer from "nodemailer/lib/mail-composer"
 import type Mail from "nodemailer/lib/mailer"
 import { renderOrderPlacedEmail, type OrderEmailData } from "./templates/order-placed"
+import { renderPasswordResetEmail, type PasswordResetEmailData } from "./templates/password-reset"
 
 export type GmailNotificationOptions = {
   /** The Gmail address that sends the emails, e.g. ateliershahnisa@gmail.com */
@@ -152,6 +153,9 @@ class GmailNotificationProviderService extends AbstractNotificationProviderServi
   protected render_(notification: ProviderSendNotificationDTO): RenderedEmail {
     if (notification.template === "order-placed") {
       return renderOrderPlacedEmail(notification.data as unknown as OrderEmailData)
+    }
+    if (notification.template === "password-reset") {
+      return renderPasswordResetEmail(notification.data as unknown as PasswordResetEmailData)
     }
     const content = notification.content
     if (content && (content.html || content.text)) {
