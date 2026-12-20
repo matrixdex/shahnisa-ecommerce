@@ -77,7 +77,7 @@
   let _collectionsCache = null;
   let _cart = null; // the raw Medusa cart
   let _cartCache = []; // flattened line shape the rest of the site already expects
-  let _session = null; // {email, name, loggedInAt} or null
+  let _session = null; // {id, email, name, loggedInAt} or null
 
   function money(n) {
     return '₹' + Number(n).toLocaleString('en-IN');
@@ -370,6 +370,10 @@
         phone: orderPayload.contact.phone,
       };
 
+      // Signed in? Make sure the order lands in this customer's order history,
+      // even if the cart was started before they signed in.
+      if (localStorage.getItem(TOKEN_KEY)) await linkCartToCustomer();
+
       await medusaFetch(`/store/carts/${cartId}`, {
         method: 'POST',
         body: JSON.stringify({
@@ -442,20 +446,31 @@
 
     /* ── Auth ──────────────────────────────────────────────── */
     async login(email, password) {
-      const data = await medusaFetch('/auth/customer/emailpass', {
-        method: 'POST',
-        body: JSON.stringify({ email, password }),
-      });
-      localStorage.setItem(TOKEN_KEY, data.token);
-      await hydrateSession();
+      let data;
+      try {
+        data = await medusaFetch('/auth/customer/emailpass', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+      } catch (err) {
+        if (err.status === 401) throw authError('wrong-password', 'That email and password do not match. Please try again.');
+        throw err;
+      }
+      await signedIn(data.token);
       return _session;
     },
 
     async signup(name, email, password) {
-      const regData = await medusaFetch('/auth/customer/emailpass/register', {
-        method: 'POST',
-        body: JSON.stringify({ email, password }),
-      });
+      let regData;
+      try {
+        regData = await medusaFetch('/auth/customer/emailpass/register', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+      } catch (err) {
+        if (/exist/i.test(err.message || '')) throw authError('exists', 'You already have an account with this email. Sign in instead.');
+        throw err;
+      }
       const nameParts = (name || '').trim().split(/\s+/);
       await medusaFetch('/store/customers', {
         method: 'POST',
@@ -469,6 +484,74 @@
       // The registration token isn't tied to the customer yet — log in
       // for real (we still have the plaintext password here) to get one.
       return Api.login(email, password);
+    },
+
+    /** Which sign-in methods the backend has switched on ({ google: bool }). */
+    async getAuthProviders() {
+      const cached = readSessionCache('shahnisa_auth_providers');
+      if (cached) return cached;
+      let providers = { google: false };
+      try {
+        providers = await medusaFetch('/store/auth-providers');
+      } catch (err) { /* older backend or offline: email sign-in only */ }
+      writeSessionCache('shahnisa_auth_providers', providers, CATALOG_CACHE_TTL_MS);
+      return providers;
+    },
+
+    /** Sends the shopper to Google. `returnTo` is the page to come back to afterwards. */
+    async startGoogleSignIn(returnTo) {
+      try { sessionStorage.setItem(AUTH_RETURN_KEY, safeReturnPath(returnTo) || ''); } catch (e) { /* ignore */ }
+      const data = await medusaFetch('/auth/customer/google', {
+        method: 'POST',
+        body: JSON.stringify({ callback_url: location.origin + '/account.html' }),
+      });
+      if (data.location) { location.assign(data.location); return; }
+      if (data.token) { await finishGoogleToken(data.token); location.assign(Api.takeAuthReturn() || 'account.html'); }
+    },
+
+    /** Finishes the Google sign-in on account.html (Google sends ?code&state there). */
+    async completeGoogleSignIn(search) {
+      const params = new URLSearchParams(search);
+      if (params.get('error')) throw authError('google-cancelled', 'Google sign-in was cancelled.');
+      const data = await medusaFetch('/auth/customer/google/callback?' + params.toString());
+      await finishGoogleToken(data.token);
+      return _session;
+    },
+
+    /** The page to return to after signing in (read once). */
+    takeAuthReturn() {
+      let value = null;
+      try { value = sessionStorage.getItem(AUTH_RETURN_KEY); sessionStorage.removeItem(AUTH_RETURN_KEY); } catch (e) { /* ignore */ }
+      return safeReturnPath(value);
+    },
+
+    setAuthReturn(path) {
+      try { sessionStorage.setItem(AUTH_RETURN_KEY, safeReturnPath(path) || ''); } catch (e) { /* ignore */ }
+    },
+
+    /** Name, phone and saved addresses of the signed-in customer, for checkout. */
+    async getAccountDetails() {
+      if (!localStorage.getItem(TOKEN_KEY)) return null;
+      try {
+        const data = await medusaFetch('/store/customers/me?fields=email,first_name,last_name,phone,*addresses');
+        return data.customer;
+      } catch (err) {
+        return null;
+      }
+    },
+
+    /** Saves a checkout address to the signed-in customer's account, unless it is already saved. */
+    async saveAddressToAccount(addr) {
+      const customer = await Api.getAccountDetails();
+      if (!customer) return;
+      const same = (customer.addresses || []).some(a =>
+        (a.address_1 || '').trim().toLowerCase() === (addr.address_1 || '').trim().toLowerCase() &&
+        (a.postal_code || '') === (addr.postal_code || ''));
+      if (same) return;
+      await medusaFetch('/store/customers/me/addresses', { method: 'POST', body: JSON.stringify(addr) });
+      if (!customer.phone && addr.phone) {
+        await medusaFetch('/store/customers/me', { method: 'POST', body: JSON.stringify({ phone: addr.phone }) }).catch(() => {});
+      }
     },
 
     getSession() { return _session; },
@@ -552,13 +635,65 @@
     });
   }
 
+  const AUTH_RETURN_KEY = 'shahnisa_auth_return';
+
+  function authError(code, message) {
+    const err = new Error(message);
+    err.code = code;
+    return err;
+  }
+
+  /** Only same-site page paths (e.g. "checkout.html"), never another site. */
+  function safeReturnPath(path) {
+    if (!path || typeof path !== 'string') return null;
+    return /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(path) ? path : null;
+  }
+
+  function decodeJwt(token) {
+    try {
+      const part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(part), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+      return {};
+    }
+  }
+
+  /** Stores the token, loads the customer and moves the current cart onto their account. */
+  async function signedIn(token) {
+    localStorage.setItem(TOKEN_KEY, token);
+    await hydrateSession();
+    linkCartToCustomer().catch(err => console.error('Could not link the cart to the account', err));
+  }
+
+  /** A first Google sign-in has no customer yet: create or link one, then get a full token. */
+  async function finishGoogleToken(token) {
+    let finalToken = token;
+    if (!decodeJwt(token).actor_id) {
+      await medusaFetch('/store/google-customer', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+      const refreshed = await medusaFetch('/auth/token/refresh', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+      finalToken = refreshed.token;
+    }
+    await signedIn(finalToken);
+  }
+
+  async function linkCartToCustomer() {
+    const cartId = (_cart && _cart.id) || localStorage.getItem(CART_ID_KEY);
+    if (!cartId || !localStorage.getItem(TOKEN_KEY)) return;
+    if (_cart && _session && _cart.customer_id === _session.id) return;
+    try {
+      const data = await medusaFetch(withFields(`/store/carts/${cartId}/customer`), { method: 'POST' });
+      _cart = data.cart;
+    } catch (err) { /* cart already belongs to this customer, or is gone */ }
+  }
+
   async function hydrateSession() {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token) { _session = null; return; }
     try {
       const data = await medusaFetch('/store/customers/me');
       const name = [data.customer.first_name, data.customer.last_name].filter(Boolean).join(' ');
-      _session = { email: data.customer.email, name: name || undefined, loggedInAt: new Date().toISOString() };
+      _session = { id: data.customer.id, email: data.customer.email, name: name || undefined, loggedInAt: new Date().toISOString() };
     } catch (err) {
       localStorage.removeItem(TOKEN_KEY);
       _session = null;
@@ -569,7 +704,9 @@
     const c = _cart || {};
     return {
       subtotal: c.item_subtotal || 0,
-      shippingCost: c.shipping_total || 0,
+      // Before tax, like the subtotal: GST on shipping is part of the tax line,
+      // so Subtotal + Shipping + Tax − Discount equals the Total
+      shippingCost: c.shipping_subtotal ?? c.shipping_total ?? 0,
       discount: c.item_discount_total || 0,
       tax: c.tax_total || 0,
       total: c.total || 0,

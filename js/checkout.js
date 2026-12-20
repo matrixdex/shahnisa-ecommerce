@@ -7,6 +7,19 @@
 
 let selectedShipping = 'standard';
 let shippingOptionsList = [];
+let currentTotal = null;
+
+function payLabel() {
+  return currentTotal != null ? `Pay ${Api.money(currentTotal)}` : 'Place Order';
+}
+
+/** Accepts "+91 98765 43210", "098765 43210", "98765-43210" and returns the 10 digits. */
+function normalisePhone(value) {
+  let digits = String(value || '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+  return digits;
+}
 
 function renderEmptyCheckout() {
   document.getElementById('checkoutContainer').innerHTML = `
@@ -59,6 +72,68 @@ function renderSummary(totals) {
     <div class="row"><span>Tax (GST 5%)</span><span>${Api.money(t.tax)}</span></div>
     <div class="row total"><span>Total</span><span>${Api.money(t.total)}</span></div>
   `;
+  currentTotal = t.total;
+  const btn = document.getElementById('placeOrderBtn');
+  if (btn && !btn.disabled) btn.textContent = payLabel();
+}
+
+/** Top of the form: sign-in options for guests, or who is signed in. */
+async function renderAccountBar() {
+  const bar = document.getElementById('checkoutAccount');
+  if (!bar) return;
+  const session = Api.getSession();
+  if (session) {
+    bar.innerHTML = `<p>Signed in as <strong>${escapeHtml(session.email)}</strong>. We filled in your saved details.</p>`;
+    bar.hidden = false;
+    return;
+  }
+  const providers = await Api.getAuthProviders();
+  bar.innerHTML = `
+    <p>Have an account? <a href="account.html?return=checkout.html">Sign in</a> to check out faster, or continue as a guest.</p>
+    ${providers.google ? googleButtonHTML() : ''}`;
+  bar.hidden = false;
+  wireGoogleButtons(bar, 'checkout.html');
+}
+
+/** Fills empty fields from the signed-in account, or from this device's last order. */
+async function prefillDetails() {
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (el && !el.value && value) el.value = value;
+  };
+  const customer = await Api.getAccountDetails();
+  if (customer) {
+    const addresses = customer.addresses || [];
+    const addr = addresses.find(a => a.is_default_shipping) || addresses[addresses.length - 1];
+    set('email', customer.email);
+    set('fullName', [customer.first_name, customer.last_name].filter(Boolean).join(' ') ||
+      (addr && [addr.first_name, addr.last_name].filter(Boolean).join(' ')));
+    set('phone', normalisePhone(customer.phone || (addr && addr.phone)));
+    if (addr) {
+      set('address1', addr.address_1);
+      set('address2', addr.address_2);
+      set('city', addr.city);
+      set('state', addr.province);
+      set('pincode', addr.postal_code);
+    }
+    return;
+  }
+  const last = Api.getLastOrder();
+  if (last) {
+    set('email', last.contact && last.contact.email);
+    set('phone', last.contact && last.contact.phone);
+    const a = last.shippingAddress || {};
+    set('fullName', a.fullName);
+    set('address1', a.address1);
+    set('address2', a.address2);
+    set('city', a.city);
+    set('state', a.state);
+    set('pincode', a.pincode);
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function renderShippingMethods() {
@@ -117,26 +192,42 @@ function required(id) {
   return !!val;
 }
 
+const FIELD_CHECKS = [
+  ['f-email', () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim())],
+  ['f-phone', () => /^\d{10}$/.test(normalisePhone(document.getElementById('phone').value))],
+  ['f-name', () => document.getElementById('fullName').value.trim().length > 0],
+  ['f-address1', () => required('f-address1')],
+  ['f-city', () => required('f-city')],
+  ['f-state', () => required('f-state')],
+  ['f-pincode', () => /^\d{6}$/.test(document.getElementById('pincode').value.trim())]
+];
+
+/** Checks a field when the shopper leaves it, then live while they fix it. */
+function wireFieldChecks() {
+  FIELD_CHECKS.forEach(([id, test]) => {
+    const field = document.getElementById(id);
+    const input = field && field.querySelector('input');
+    if (!input) return;
+    input.addEventListener('blur', () => {
+      if (id === 'f-phone' && input.value) input.value = normalisePhone(input.value) || input.value;
+      if (input.value.trim()) markField(id, test());
+    });
+    input.addEventListener('input', () => { if (field.classList.contains('has-error')) markField(id, test()); });
+  });
+}
+
 function validateForm() {
   let ok = true;
-  const checks = [
-    ['f-email', () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim())],
-    ['f-phone', () => /^\d{10}$/.test(document.getElementById('phone').value.trim())],
-    ['f-name', () => document.getElementById('fullName').value.trim().length > 0],
-    ['f-address1', () => required('f-address1')],
-    ['f-city', () => required('f-city')],
-    ['f-state', () => required('f-state')],
-    ['f-pincode', () => /^\d{6}$/.test(document.getElementById('pincode').value.trim())]
-  ];
-
-  checks.forEach(([id, test]) => {
+  FIELD_CHECKS.forEach(([id, test]) => {
     const valid = test();
     markField(id, valid);
     if (!valid) ok = false;
   });
 
   if (!ok) {
-    document.querySelector('.field.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const first = document.querySelector('.field.has-error');
+    first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    first?.querySelector('input')?.focus({ preventScroll: true });
   }
   return ok;
 }
@@ -147,14 +238,14 @@ async function handleSubmit(e) {
 
   const btn = document.getElementById('placeOrderBtn');
   btn.disabled = true;
-  btn.textContent = 'Placing your order…';
+  btn.textContent = 'Opening secure payment';
 
   const lines = Cart.get();
   const totals = await Api.getCartTotals();
 
   const orderPayload = {
     items: lines,
-    contact: { email: document.getElementById('email').value.trim(), phone: document.getElementById('phone').value.trim() },
+    contact: { email: document.getElementById('email').value.trim(), phone: normalisePhone(document.getElementById('phone').value) },
     shippingAddress: {
       fullName: document.getElementById('fullName').value.trim(),
       address1: document.getElementById('address1').value.trim(),
@@ -171,12 +262,24 @@ async function handleSubmit(e) {
   try {
     const order = await Api.placeOrder(orderPayload);
     Cart.clear();
+    btn.textContent = 'Order placed';
+    if (Api.getSession()) {
+      // Save this address to the account for next time (never holds up the shopper for long)
+      const a = orderPayload.shippingAddress;
+      const parts = a.fullName.split(/\s+/);
+      const saving = Api.saveAddressToAccount({
+        first_name: parts[0] || a.fullName, last_name: parts.slice(1).join(' '),
+        address_1: a.address1, address_2: a.address2, city: a.city, province: a.state,
+        postal_code: a.pincode, country_code: 'in', phone: orderPayload.contact.phone,
+      }).catch(err => console.error('Could not save the address', err));
+      await Promise.race([saving, new Promise(r => setTimeout(r, 1500))]);
+    }
     location.href = `order-confirmation.html?order=${order.orderId}`;
   } catch (err) {
     console.error('Could not place order', err);
     showToast(err.message || 'Could not place your order. Please try again.');
     btn.disabled = false;
-    btn.textContent = 'Place Order';
+    btn.textContent = payLabel();
   }
 }
 
@@ -184,12 +287,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   await Api.ready();
   if (!Cart.get().length) { renderEmptyCheckout(); return; }
 
-  // Signed-in customers land here (from Buy Now or the cart drawer) with
-  // their email already known — fill it in rather than making them retype
-  // it, same as any real checkout would.
-  const session = Api.getSession();
-  const emailField = document.getElementById('email');
-  if (session?.email && emailField && !emailField.value) emailField.value = session.email;
+  // Signed-in customers get their saved details; returning guests get the
+  // details from their last order on this device. Neither waits on the other.
+  renderAccountBar();
+  prefillDetails().catch(err => console.error('Could not prefill details', err));
+  wireFieldChecks();
 
   // Paint the order summary immediately — the cart's already loaded from
   // Api.ready(), and getCartTotals() just reads it (no network call), so

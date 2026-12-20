@@ -881,6 +881,37 @@ footer.site-footer { background: var(--night); color: var(--bone); padding: 4.5r
 .order-status { font-size: var(--fs-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: var(--ivory-deep); padding: 0.35rem 0.7rem; border-radius: 100px; color: var(--gold-deep); }
 @media (max-width: 800px) { .account-layout { grid-template-columns: 1fr; } .account-nav { flex-direction: row; flex-wrap: wrap; } }
 
+/* Sign in / create account (account.js) and the checkout account bar */
+.auth-wrap { max-width: 440px; margin: 0 auto; }
+.auth-title { font-size: var(--fs-4); text-align: center; margin-bottom: 0.6rem; }
+.auth-sub { text-align: center; color: var(--ink-muted); font-size: var(--fs-1); margin-bottom: 2rem; }
+.google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 52px; padding: 0.8rem 1.25rem; background: #fff; color: #1f1f1f; border: 1px solid #c8c8c8; border-radius: var(--radius-sm); font-family: var(--sans); font-size: var(--fs-1); font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+.google-btn:hover { background: #f7f7f7; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.google-btn:active { background: #efefef; }
+.google-btn:disabled { opacity: 0.7; cursor: progress; }
+.google-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+.auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: var(--ink-muted); font-size: var(--fs-1); }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.password-wrap { position: relative; }
+.password-wrap input { width: 100%; padding-right: 3.25rem; }
+.password-toggle { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); background: none; border: 0; cursor: pointer; }
+.password-toggle svg { width: 20px; height: 20px; }
+.field-hint { font-size: var(--fs-1); color: var(--ink-muted); }
+.field.has-error .field-hint { display: none; }
+.auth-error { margin: 0 0 1rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: rgba(166,82,75,0.1); color: var(--rose-deep); font-size: var(--fs-1); line-height: 1.5; }
+.auth-switch { margin-top: 1.5rem; text-align: center; font-size: var(--fs-1); color: var(--ink-muted); }
+.auth-switch button { background: none; border: 0; padding: 0.25rem; font: inherit; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.dark-ground .auth-title { color: var(--bone); }
+.dark-ground .auth-sub, .dark-ground .auth-switch, .dark-ground .auth-divider, .dark-ground .field-hint { color: #a7ad9f; }
+.dark-ground .auth-divider::before, .dark-ground .auth-divider::after { background: rgba(196,151,90,0.3); }
+.dark-ground .auth-switch button { color: var(--gold-soft); }
+.dark-ground .password-toggle { color: #a7ad9f; }
+.dark-ground .auth-error { background: rgba(214,120,110,0.14); color: #f0b4ac; }
+.checkout-account { display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem 1.4rem; margin-bottom: 2rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+.checkout-account p { font-size: var(--fs-1); color: var(--ink-soft); line-height: 1.6; }
+.checkout-account a { color: var(--gold-deep); text-decoration: underline; text-underline-offset: 3px; }
+.checkout-account .google-btn { max-width: 340px; }
+
 /* Page loader — the home hero's paisley stitch, looping (see showPageLoader in main.js).
    Covers the page under the header and sits in the centre of the viewport. */
 .page-loader { position: fixed; inset: 0; z-index: 850; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; transition: opacity 0.3s ease; }

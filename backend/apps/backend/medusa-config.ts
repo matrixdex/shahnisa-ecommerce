@@ -1,6 +1,12 @@
-import { loadEnv, defineConfig } from '@medusajs/framework/utils'
+import { loadEnv, defineConfig, Modules, ContainerRegistrationKeys } from '@medusajs/framework/utils'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
+
+// "Continue with Google" switches on only once all three are set (Render env
+// vars). Without them the Google provider would refuse to start.
+const googleAuthEnabled = Boolean(
+  process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_CALLBACK_URL
+)
 
 module.exports = defineConfig({
   admin: {
@@ -24,11 +30,77 @@ module.exports = defineConfig({
       authCors: process.env.AUTH_CORS!,
       jwtSecret: process.env.JWT_SECRET,
       cookieSecret: process.env.COOKIE_SECRET,
+      // Admin users sign in with email and password only; customers can also use Google
+      authMethodsPerActor: {
+        user: ["emailpass"],
+        customer: googleAuthEnabled ? ["emailpass", "google"] : ["emailpass"],
+      },
     }
   },
   modules: [
     {
       resolve: "./src/modules/newsletter",
+    },
+    {
+      // Declaring the auth module replaces Medusa's default one, so it keeps the
+      // default email/password provider and MFA setting alongside Google.
+      resolve: "@medusajs/medusa/auth",
+      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      options: {
+        mfa: {
+          encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
+        },
+        providers: [
+          {
+            resolve: "@medusajs/medusa/auth-emailpass",
+            id: "emailpass",
+          },
+          ...(googleAuthEnabled
+            ? [
+                {
+                  resolve: "@medusajs/medusa/auth-google",
+                  id: "google",
+                  options: {
+                    clientId: process.env.GOOGLE_CLIENT_ID,
+                    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+                    callbackUrl: process.env.GOOGLE_CALLBACK_URL,
+                  },
+                },
+              ]
+            : []),
+        ],
+      },
+    },
+    {
+      // Declaring the notification module replaces the default one, so it keeps
+      // the admin's "feed" provider and adds Gmail for order emails.
+      resolve: "@medusajs/medusa/notification",
+      options: {
+        providers: [
+          {
+            resolve: "@medusajs/medusa/notification-local",
+            id: "local",
+            options: {
+              name: "Local Notification Provider",
+              channels: ["feed"],
+            },
+          },
+          {
+            resolve: "./src/modules/gmail-notification",
+            id: "gmail",
+            options: {
+              channels: ["email"],
+              user: process.env.GMAIL_USER,
+              appPassword: process.env.GMAIL_APP_PASSWORD,
+              fromName: process.env.EMAIL_FROM_NAME || "Shahnisa",
+              replyTo: process.env.EMAIL_REPLY_TO,
+              // Defaults to Gmail (smtp.gmail.com:465); only set these to use another server
+              host: process.env.SMTP_HOST || undefined,
+              port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : undefined,
+            },
+          },
+        ],
+      },
     },
     {
       resolve: "@medusajs/medusa/payment",
