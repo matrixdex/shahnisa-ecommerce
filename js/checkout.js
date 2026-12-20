@@ -55,7 +55,7 @@ function applyCountryRules() {
   pin.inputMode = india ? 'numeric' : 'text';
   document.getElementById('pincodeError').textContent = india ? 'Enter a valid 6-digit PIN code.' : 'Enter a valid postal code.';
   document.getElementById('stateLabel').innerHTML = india ? 'State' : 'State / Province <span class="optional">(optional)</span>';
-  phone.placeholder = india ? '10-digit mobile number' : 'Phone with country code';
+  phone.placeholder = india ? '+91 9999999999' : '+1 234 567 8901';
   phone.setAttribute('autocomplete', india ? 'tel-national' : 'tel');
   document.getElementById('phoneError').textContent = india ? 'Enter a valid 10-digit phone number.' : 'Enter a valid phone number with country code.';
   // Re-check fields the shopper already filled in under the new rules

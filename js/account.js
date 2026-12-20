@@ -56,7 +56,7 @@ function passwordFieldHTML({ autocomplete, label = 'Password', hint }) {
 
 const emailField = () => fieldHTML({
   id: 'authEmail', fieldId: 'f-email', label: 'Email', type: 'email', autocomplete: 'email',
-  extra: 'inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"',
+  extra: 'inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="johndoe@email.com"',
   value: authValues.email, error: 'Enter a valid email address.',
 });
 
