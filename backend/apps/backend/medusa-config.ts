@@ -73,7 +73,8 @@ module.exports = defineConfig({
     },
     {
       // Declaring the notification module replaces the default one, so it keeps
-      // the admin's "feed" provider and adds Gmail for order emails.
+      // the admin's "feed" provider and adds Gmail for order emails (Gmail API,
+      // or Gmail SMTP with an app password).
       resolve: "@medusajs/medusa/notification",
       options: {
         providers: [
@@ -91,6 +92,11 @@ module.exports = defineConfig({
             options: {
               channels: ["email"],
               user: process.env.GMAIL_USER,
+              // Gmail API (preferred): same Google Cloud OAuth client as Google sign-in
+              clientId: process.env.GOOGLE_CLIENT_ID,
+              clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+              refreshToken: process.env.GMAIL_REFRESH_TOKEN,
+              // Or Gmail SMTP with an app password
               appPassword: process.env.GMAIL_APP_PASSWORD,
               fromName: process.env.EMAIL_FROM_NAME || "Shahnisa",
               replyTo: process.env.EMAIL_REPLY_TO,
