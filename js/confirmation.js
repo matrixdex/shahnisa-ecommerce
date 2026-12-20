@@ -9,8 +9,6 @@ function renderConfirmation(order) {
   const t = order.totals;
   const addr = order.shippingAddress;
   const placed = new Date(order.placedAt);
-  const eta = new Date(order.placedAt);
-  eta.setDate(eta.getDate() + (order.shippingMethod === 'express' ? 3 : 6));
 
   document.getElementById('confirmRoot').innerHTML = `
     <div class="confirm-hero reveal visible">
@@ -18,14 +16,14 @@ function renderConfirmation(order) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <h1 style="font-size:var(--fs-4);">Your order is confirmed</h1>
-      <p style="color:var(--ink-muted); margin-top:0.75rem;">A confirmation would normally be emailed to <strong>${order.contact.email}</strong>. Expect delivery by <strong>${eta.toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</strong>.</p>
+      <p style="color:var(--ink-muted); margin-top:0.75rem;">We emailed a confirmation to <strong>${order.contact.email}</strong>. We will be in touch over email and phone (if provided) with further details.</p>
       <div class="confirm-order-id">Order ${order.orderId} &middot; placed ${placed.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
     </div>
 
     <div class="confirm-steps">
-      <div class="confirm-step"><div class="num">1</div><h4>Order Received</h4><p>We've got it. Your pieces are being pulled for packing.</p></div>
-      <div class="confirm-step"><div class="num">2</div><h4>Packed &amp; Dispatched</h4><p>Hand-checked and packed with care in Lucknow.</p></div>
-      <div class="confirm-step"><div class="num">3</div><h4>Delivered</h4><p>Arriving at your door by ${eta.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}.</p></div>
+      <div class="confirm-step"><div class="num">1</div><h4>Order received</h4><p>We received your order and your payment.</p></div>
+      <div class="confirm-step"><div class="num">2</div><h4>Getting ready</h4><p>Ready pieces are sent within 2–4 days. Pieces in the atelier take significantly longer.</p></div>
+      <div class="confirm-step"><div class="num">3</div><h4>On its way</h4><p>We tell you when we send your order.</p></div>
     </div>
 
     <div class="checkout-layout" style="grid-template-columns: 1fr; gap:2rem;">
@@ -47,7 +45,7 @@ function renderConfirmation(order) {
           <div class="row"><span>Subtotal</span><span>${Api.money(t.subtotal)}</span></div>
           ${t.discount ? `<div class="row discount"><span>Discount</span><span>&minus;${Api.money(t.discount)}</span></div>` : ''}
           <div class="row"><span>Shipping</span><span>${t.shippingCost === 0 ? 'Free' : Api.money(t.shippingCost)}</span></div>
-          <div class="row"><span>Tax (GST 5%)</span><span>${Api.money(t.tax)}</span></div>
+          ${t.tax ? `<div class="row"><span>GST</span><span>${Api.money(t.tax)}</span></div>` : ''}
           <div class="row total"><span>Total Paid</span><span>${Api.money(t.total)}</span></div>
         </div>
       </div>
@@ -57,7 +55,7 @@ function renderConfirmation(order) {
         <p style="font-size:var(--fs-1); color:var(--ink-soft); line-height:1.8;">
           ${addr.fullName}<br>
           ${addr.address1}${addr.address2 ? ', ' + addr.address2 : ''}<br>
-          ${addr.city}, ${addr.state} ${addr.pincode}<br>
+          ${[addr.city, addr.state, addr.pincode].filter(Boolean).join(', ')}<br>
           ${addr.country}
         </p>
       </div>

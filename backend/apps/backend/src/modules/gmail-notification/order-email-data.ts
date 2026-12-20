@@ -1,6 +1,14 @@
 import type { OrderEmailData } from "./templates/order-placed"
 
-const COUNTRY_NAMES: Record<string, string> = { in: "India" }
+/** "us" -> "United States" (falls back to the upper-case code) */
+export function countryName(code: string): string {
+  const upper = code.toUpperCase()
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(upper) ?? upper
+  } catch {
+    return upper
+  }
+}
 
 type AnyRecord = Record<string, any>
 
@@ -27,7 +35,7 @@ export function buildOrderEmailData(
 ): OrderEmailData {
   const a: AnyRecord | null = order.shipping_address ?? null
   const name = a ? [a.first_name, a.last_name].filter(Boolean).join(" ").trim() : ""
-  const country = a?.country_code ? COUNTRY_NAMES[String(a.country_code).toLowerCase()] ?? String(a.country_code).toUpperCase() : ""
+  const country = a?.country_code ? countryName(String(a.country_code)) : ""
   const cityLine = a ? [a.city, a.province, a.postal_code].filter(Boolean).join(", ") : ""
 
   return {

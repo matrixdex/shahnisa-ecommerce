@@ -100,3 +100,13 @@ describe("order email wording", () => {
     expect(email.text.startsWith("Order confirmed: SH000042")).toBe(true)
   })
 })
+
+describe("country names", () => {
+  it("shows full country names in the address", () => {
+    const data = buildOrderEmailData(
+      { ...order, shipping_address: { ...order.shipping_address, country_code: "us", province: "", postal_code: "94105", city: "San Francisco" } },
+      { siteUrl: "https://www.shahnisa.com", supportEmail: "help@shahnisa.com" }
+    )
+    expect(data.shippingAddress?.lines).toContain("United States")
+  })
+})

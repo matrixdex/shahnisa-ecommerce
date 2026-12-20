@@ -293,6 +293,29 @@
     },
 
     /* ── Checkout ──────────────────────────────────────────── */
+    /** Countries the store ships to (ISO 2 codes, lower case), from the region. */
+    async getCountries() {
+      const cached = readSessionCache('shahnisa_countries');
+      if (cached) return cached;
+      const regionId = await getRegionId();
+      const data = await medusaFetch(`/store/regions/${regionId}?fields=countries.iso_2`);
+      const codes = (data.region.countries || []).map(c => c.iso_2).filter(Boolean);
+      writeSessionCache('shahnisa_countries', codes, CATALOG_CACHE_TTL_MS);
+      return codes;
+    },
+
+    /** Sets the cart's shipping country, which decides the shipping options offered. */
+    async setShippingCountry(code) {
+      await ensureCart();
+      if (_cart.shipping_address && _cart.shipping_address.country_code === code) return;
+      const data = await medusaFetch(withFields(`/store/carts/${_cart.id}`), {
+        method: 'POST',
+        body: JSON.stringify({ shipping_address: { country_code: code } }),
+      });
+      _cart = data.cart;
+      _shippingOptionsCache = null;
+    },
+
     async getShippingMethods() {
       await ensureCart();
       const data = await medusaFetch(`/store/shipping-options?cart_id=${_cart.id}`);
@@ -365,10 +388,7 @@
         city: a.city,
         province: a.state,
         postal_code: a.pincode,
-        // The seeded region only covers India — see backend/apps/backend's
-        // migration-scripts/initial-data-seed.ts. The country dropdown in
-        // checkout.html is otherwise cosmetic until more regions are added.
-        country_code: 'in',
+        country_code: (a.countryCode || 'in').toLowerCase(),
         phone: orderPayload.contact.phone,
       };
 

@@ -49,7 +49,7 @@
             <div class="field" id="f-phone">
               <label for="phone">Phone</label>
               <input type="tel" id="phone" required placeholder="10-digit mobile number" autocomplete="tel-national" inputmode="tel">
-              <div class="field-error">Enter a valid 10-digit phone number.</div>
+              <div class="field-error" id="phoneError">Enter a valid 10-digit phone number.</div>
             </div>
           </div>
         </div>
@@ -60,6 +60,13 @@
             <label for="fullName">Full name</label>
             <input type="text" id="fullName" required placeholder="Full name" autocomplete="name" autocapitalize="words">
             <div class="field-error">Enter your full name.</div>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <!-- Filled with every country the store ships to (checkout.js) -->
+            <select id="country" autocomplete="country">
+              <option value="in">India</option>
+            </select>
           </div>
           <div class="field" id="f-address1">
             <label for="address1">Address</label>
@@ -77,24 +84,15 @@
               <div class="field-error">Enter your city.</div>
             </div>
             <div class="field" id="f-state">
-              <label for="state">State</label>
+              <label for="state" id="stateLabel">State</label>
               <input type="text" id="state" required placeholder="State" autocomplete="address-level1" autocapitalize="words">
               <div class="field-error">Enter your state.</div>
             </div>
           </div>
-          <div class="field-row">
-            <div class="field" id="f-pincode">
-              <label for="pincode">PIN Code</label>
-              <input type="text" id="pincode" required placeholder="6-digit PIN code" maxlength="6" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]*">
-              <div class="field-error">Enter a valid 6-digit PIN code.</div>
-            </div>
-            <div class="field">
-              <label for="country">Country</label>
-              <!-- The store ships within India only (one Medusa region) -->
-              <select id="country" autocomplete="country-name">
-                <option>India</option>
-              </select>
-            </div>
+          <div class="field" id="f-pincode">
+            <label for="pincode" id="pincodeLabel">PIN Code</label>
+            <input type="text" id="pincode" required placeholder="6-digit PIN code" maxlength="6" autocomplete="postal-code" inputmode="numeric">
+            <div class="field-error" id="pincodeError">Enter a valid 6-digit PIN code.</div>
           </div>
         </div>
 
