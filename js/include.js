@@ -23,7 +23,9 @@ if (location.protocol === 'file:') {
   const nodes = Array.from(document.querySelectorAll('[data-include]'));
   await Promise.all(nodes.map(async (node) => {
     try {
-      const res = await fetch(node.getAttribute('data-include'));
+      // 'no-cache' makes the browser check for a newer header/footer on every load
+      // (a cheap revalidation), so edits to partials/ show up straight away
+      const res = await fetch(node.getAttribute('data-include'), { cache: 'no-cache' });
       node.innerHTML = await res.text();
     } catch (err) {
       node.innerHTML = '<!-- include failed: run this site through a local server, not file:// -->';
