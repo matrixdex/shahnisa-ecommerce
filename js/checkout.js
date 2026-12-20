@@ -155,7 +155,7 @@ async function renderAccountBar() {
   }
   const providers = await Api.getAuthProviders();
   bar.innerHTML = `
-    <p>Have an account? <a href="account.html?return=checkout.html">Sign in</a> to check out faster, or continue as a guest.</p>
+    <p><a href="signin.html?return=checkout.html">Sign in</a> or continue as a guest</p>
     ${providers.google ? googleButtonHTML() : ''}`;
   bar.hidden = false;
   wireGoogleButtons(bar, 'checkout.html');

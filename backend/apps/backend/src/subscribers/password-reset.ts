@@ -16,7 +16,7 @@ export default async function passwordResetHandler({
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const notificationModule = container.resolve(Modules.NOTIFICATION)
   const resetUrl =
-    `${SITE_URL}/account.html?reset_token=${encodeURIComponent(data.token)}` +
+    `${SITE_URL}/signin.html?reset_token=${encodeURIComponent(data.token)}` +
     `&email=${encodeURIComponent(data.entity_id)}`
   try {
     await notificationModule.createNotifications({

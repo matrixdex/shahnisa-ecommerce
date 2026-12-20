@@ -186,7 +186,8 @@ function updateCartAccountLink() {
   link.textContent = label;
   // Signing in from any page brings the shopper back to that page
   const page = location.pathname.split('/').pop() || 'index.html';
-  const href = !signedIn && page !== 'account.html' ? `account.html?return=${encodeURIComponent(page + location.search)}` : 'account.html';
+  const href = signedIn ? 'account.html'
+    : (['account.html', 'signin.html'].includes(page) ? 'signin.html' : `signin.html?return=${encodeURIComponent(page + location.search)}`);
   link.setAttribute('href', href);
   const mobileLink = document.getElementById('mobileAccountLink');
   if (mobileLink) { mobileLink.textContent = label; mobileLink.setAttribute('href', href); }

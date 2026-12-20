@@ -295,12 +295,12 @@
     /* ── Checkout ──────────────────────────────────────────── */
     /** Countries the store ships to (ISO 2 codes, lower case), from the region. */
     async getCountries() {
-      const cached = readSessionCache('shahnisa_countries');
+      const cached = readSessionCache('shahnisa_countries_v2');
       if (cached) return cached;
       const regionId = await getRegionId();
       const data = await medusaFetch(`/store/regions/${regionId}?fields=countries.iso_2`);
       const codes = (data.region.countries || []).map(c => c.iso_2).filter(Boolean);
-      writeSessionCache('shahnisa_countries', codes, CATALOG_CACHE_TTL_MS);
+      writeSessionCache('shahnisa_countries_v2', codes, CATALOG_CACHE_TTL_MS);
       return codes;
     },
 

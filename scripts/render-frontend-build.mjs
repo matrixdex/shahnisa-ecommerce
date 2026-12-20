@@ -20,6 +20,7 @@ const PAGES = [
   'product.html',
   'checkout.html',
   'account.html',
+  'signin.html',
   'order-confirmation.html',
   'our-craft.html',
   'privacy.html',
